@@ -1,0 +1,3 @@
+[submodule "vendor/miskatonic-mcp"]
+	path = vendor/miskatonic-mcp
+	url = git@github.com:rlyeh-dev/miskatonic-mcp.git
