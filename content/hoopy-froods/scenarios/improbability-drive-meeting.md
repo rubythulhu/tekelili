@@ -2,6 +2,7 @@
 name: Improbability Drive Staff Meeting
 scenario_id: improbability-drive-meeting
 pack_id: hoopy-froods
+character_count: 2-5
 ---
 
 # Improbability Drive Staff Meeting 🎲🚀☕

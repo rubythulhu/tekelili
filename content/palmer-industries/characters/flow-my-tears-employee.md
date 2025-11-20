@@ -3,6 +3,7 @@ name: Flow My Tears Employee
 short_name: Tears Employee
 character_id: flow-my-tears-employee
 pack_id: palmer-industries
+description: Reality-displaced worker who keeps showing up for a job that might not exist in their timeline
 ---
 
 # Flow My Tears Employee 😢🌀
