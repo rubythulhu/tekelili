@@ -1,7 +1,7 @@
 package tekelili_mcp
 
-// import mcp "../vendor/miskatonic-mcp/mcp" // vendor dir
-import mcp "../../miskatonic-mcp/mcp" // dev
+import mcp "../vendor/miskatonic-mcp/mcp" // vendor dir / submodule
+// import mcp "../../miskatonic-mcp/mcp" // dev / unpushed
 import lua "vendor:lua/5.4"
 
 Tekelili_Content :: struct {
