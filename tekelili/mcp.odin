@@ -1,4 +1,4 @@
-package tekelili_mcp
+package tekelili
 
 import mcp "../vendor/yith/mcp"
 import lua "vendor:lua/5.4"
@@ -32,7 +32,7 @@ tk_content_from_sandbox_box :: proc(sandbox: mcp.Sandbox) -> ^Tekelili_Content {
 }
 tk_content_from_sandbox_lua :: proc(state: ^lua.State) -> ^Tekelili_Content {
 	tkc, ok := mcp.custom_data_from_sandbox_lua(state, "tk_content")
-	if !ok {panic("Tekelili_Content should always be stored in server custom data")}
+	if !ok { panic("Tekelili_Content should always be stored in server custom data") }
 	return cast(^Tekelili_Content)tkc
 }
 

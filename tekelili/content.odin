@@ -1,4 +1,4 @@
-package tekelili_mcp
+package tekelili
 
 import "core:fmt"
 import "core:os"
@@ -54,10 +54,8 @@ parse_content_markdown :: proc(
 
 	for line in lines {
 		switch {
-		case line == "---" && state == .BeforeFrontMatter:
-			state = .InFrontMatter
-		case line == "---" && state == .InFrontMatter:
-			state = .AfterFrontMatter
+		case line == "---" && state == .BeforeFrontMatter: state = .InFrontMatter
+		case line == "---" && state == .InFrontMatter: state = .AfterFrontMatter
 		case state == .InFrontMatter:
 			parts := strings.split_n(line, ":", 2)
 			defer delete(parts)
@@ -65,8 +63,7 @@ parse_content_markdown :: proc(
 				key, val := strings.trim_space(parts[0]), strings.trim_space(parts[1])
 				assign_field(&item, key, val)
 			}
-		case state == .AfterFrontMatter:
-			fmt.sbprintln(&markdown_part, line)
+		case state == .AfterFrontMatter: fmt.sbprintln(&markdown_part, line)
 		case state == .BeforeFrontMatter:
 			err = .Missing_Frontmatter_Block
 			return
@@ -96,18 +93,12 @@ Character :: struct {
 
 _character_fields :: proc(item: ^Character, key, val: string) {
 	switch key {
-	case "markdown":
-		item.base_prompt = strings.clone(val)
-	case "name":
-		item.name = strings.clone(val)
-	case "short_name":
-		item.short_name = strings.clone(val)
-	case "character_id":
-		item.character_id = strings.clone(val)
-	case "pack_id":
-		item.pack_id = strings.clone(val)
-	case "description":
-		item.description = strings.clone(val)
+	case "markdown": item.base_prompt = strings.clone(val)
+	case "name": item.name = strings.clone(val)
+	case "short_name": item.short_name = strings.clone(val)
+	case "character_id": item.character_id = strings.clone(val)
+	case "pack_id": item.pack_id = strings.clone(val)
+	case "description": item.description = strings.clone(val)
 	}
 }
 
@@ -130,12 +121,7 @@ parse_character :: proc(content: string) -> (character: Character, err: Content_
 	return
 }
 
-parse_character_from_filename :: proc(
-	filename: string,
-) -> (
-	character: Character,
-	err: Content_Error,
-) {
+parse_character_from_filename :: proc(filename: string) -> (character: Character, err: Content_Error) {
 	character, err = parse_content_markdown_from_filename(Character, filename, parse_character)
 	return
 }
@@ -164,31 +150,26 @@ Scenario :: struct {
 
 _scenario_fields :: proc(item: ^Scenario, key, val: string) {
 	switch key {
-	case "markdown":
-		item.base_prompt = strings.clone(val)
-	case "name":
-		item.name = strings.clone(val)
-	case "scenario_id":
-		item.scenario_id = strings.clone(val)
-	case "pack_id":
-		item.pack_id = strings.clone(val)
-	case "character_count":
-		if strings.contains(val, "-") {
-			valparts := strings.split_n(val, "-", 2)
-			defer delete(valparts)
-			n1, ok1 := strconv.parse_uint(valparts[0])
-			n2, ok2 := strconv.parse_uint(valparts[1])
-			if ok1 && ok2 {
-				item.character_min = n1
-				item.character_max = n2
+	case "markdown": item.base_prompt = strings.clone(val)
+	case "name": item.name = strings.clone(val)
+	case "scenario_id": item.scenario_id = strings.clone(val)
+	case "pack_id": item.pack_id = strings.clone(val)
+	case "character_count": if strings.contains(val, "-") {
+				valparts := strings.split_n(val, "-", 2)
+				defer delete(valparts)
+				n1, ok1 := strconv.parse_uint(valparts[0])
+				n2, ok2 := strconv.parse_uint(valparts[1])
+				if ok1 && ok2 {
+					item.character_min = n1
+					item.character_max = n2
+				}
+			} else {
+				n, ok := strconv.parse_uint(val)
+				if ok {
+					item.character_min = n
+					item.character_max = n
+				}
 			}
-		} else {
-			n, ok := strconv.parse_uint(val)
-			if ok {
-				item.character_min = n
-				item.character_max = n
-			}
-		}
 	}
 }
 
@@ -206,12 +187,7 @@ parse_scenario :: proc(content: string) -> (scenario: Scenario, err: Content_Err
 	return
 }
 
-parse_scenario_from_filename :: proc(
-	filename: string,
-) -> (
-	scenario: Scenario,
-	err: Content_Error,
-) {
+parse_scenario_from_filename :: proc(filename: string) -> (scenario: Scenario, err: Content_Error) {
 	scenario, err = parse_content_markdown_from_filename(Scenario, filename, parse_scenario)
 	return
 }
@@ -236,12 +212,9 @@ Pack :: struct {
 
 _pack_fields :: proc(pack: ^Pack, key, val: string) {
 	switch key {
-	case "markdown":
-		pack.description = strings.clone(val)
-	case "pack_id":
-		pack.pack_id = strings.clone(val)
-	case "name":
-		pack.name = strings.clone(val)
+	case "markdown": pack.description = strings.clone(val)
+	case "pack_id": pack.pack_id = strings.clone(val)
+	case "name": pack.name = strings.clone(val)
 	}
 }
 
