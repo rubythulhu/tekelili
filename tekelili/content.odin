@@ -2,8 +2,54 @@ package tekelili
 
 import "core:fmt"
 import "core:os"
+import "core:slice"
 import "core:strconv"
 import "core:strings"
+
+// Content_Type :: enum {
+// 	Character,
+// 	Scenario,
+// 	Pack,
+// }
+
+// All_Index_Value :: struct {
+// 	type:     Content_Type,
+// 	position: int,
+// }
+
+Tekelili_Content :: struct {
+	characters: [dynamic]Character,
+	scenarios:  [dynamic]Scenario,
+	packs:      [dynamic]Pack,
+	// fast search indices
+	index:      struct {
+		// all:            map[string][dynamic]All_Index_Value,
+		characters:      map[string][dynamic]int,
+		scenarios:       map[string][dynamic]int,
+		packs:           map[string][dynamic]int,
+		pack_characters: map[string][dynamic]int,
+		pack_scenarios:  map[string][dynamic]int,
+	},
+}
+destroy_tekelili_content :: proc(tkc: ^Tekelili_Content) {
+	for &c in tkc.characters { destroy_character(&c) }
+	delete(tkc.characters)
+	for &s in tkc.scenarios { destroy_scenario(&s) }
+	delete(tkc.scenarios)
+	for &p in tkc.packs { destroy_pack(&p) }
+	delete(tkc.packs)
+
+	for k, v in tkc.index.characters { delete(k); delete(v) }
+	delete(tkc.index.characters)
+	for k, v in tkc.index.scenarios { delete(k); delete(v) }
+	delete(tkc.index.scenarios)
+	for k, v in tkc.index.packs { delete(k); delete(v) }
+	delete(tkc.index.packs)
+	for k, v in tkc.index.pack_characters { delete(k); delete(v) }
+	delete(tkc.index.pack_characters)
+	for k, v in tkc.index.pack_scenarios { delete(k); delete(v) }
+	delete(tkc.index.pack_scenarios)
+}
 
 Content_Parse_State :: enum {
 	BeforeFrontMatter,
@@ -88,6 +134,7 @@ Character :: struct {
 	character_id: string,
 	pack_id:      string,
 	fqid:         string,
+	long_id:      string,
 	base_prompt:  string,
 }
 
@@ -117,6 +164,7 @@ parse_character :: proc(content: string) -> (character: Character, err: Content_
 	}
 
 	character.fqid = strings.join({character.pack_id, "character", character.character_id}, "/")
+	character.long_id = strings.join({character.pack_id, character.character_id}, "/")
 
 	return
 }
@@ -133,6 +181,7 @@ destroy_character :: proc(character: ^Character) {
 	delete(character.character_id)
 	delete(character.pack_id)
 	delete(character.fqid)
+	delete(character.long_id)
 	delete(character.base_prompt)
 }
 
@@ -145,6 +194,7 @@ Scenario :: struct {
 	scenario_id:   string,
 	pack_id:       string,
 	fqid:          string,
+	long_id:       string,
 	base_prompt:   string,
 }
 
@@ -184,6 +234,7 @@ parse_scenario :: proc(content: string) -> (scenario: Scenario, err: Content_Err
 	else if scenario.character_max == 0 || scenario.character_min == 0 do err = .Missing_Frontmatter_Fields
 
 	scenario.fqid = strings.join({scenario.pack_id, "scenario", scenario.scenario_id}, "/")
+	scenario.long_id = strings.join({scenario.pack_id, scenario.scenario_id}, "/")
 	return
 }
 
@@ -197,6 +248,7 @@ destroy_scenario :: proc(scenario: ^Scenario) {
 	delete(scenario.scenario_id)
 	delete(scenario.pack_id)
 	delete(scenario.fqid)
+	delete(scenario.long_id)
 	delete(scenario.base_prompt)
 }
 
@@ -238,4 +290,38 @@ destroy_pack :: proc(pack: ^Pack) {
 	delete(pack.name)
 	delete(pack.pack_id)
 	delete(pack.description)
+}
+
+@(private = "file")
+add_to_index :: proc(m: ^map[$Key][dynamic]$Item, key: Key, item: Item) {
+	ary, ok := &m[key]
+	if !ok {
+		m[strings.clone(key)] = make([dynamic]Item)
+		ary = &m[key]
+	}
+	append(ary, item)
+}
+
+index_content :: proc(tkc: ^Tekelili_Content) {
+	for p, i in tkc.packs {
+		add_to_index(&tkc.index.packs, p.pack_id, i)
+		// tkc.index.pack_chars[p.pack_id] = make([dynamic]int)
+		// tkc.index.pack_scenarios[p.pack_id] = make([dynamic]int)
+	}
+
+	for c, i in tkc.characters {
+		add_to_index(&tkc.index.characters, c.character_id, i)
+		add_to_index(&tkc.index.characters, c.fqid, i)
+		add_to_index(&tkc.index.characters, c.long_id, i)
+		add_to_index(&tkc.index.pack_characters, c.pack_id, i)
+	}
+
+	for s, i in tkc.scenarios {
+		add_to_index(&tkc.index.scenarios, s.scenario_id, i)
+		add_to_index(&tkc.index.scenarios, s.fqid, i)
+		add_to_index(&tkc.index.scenarios, s.long_id, i)
+		add_to_index(&tkc.index.pack_scenarios, s.pack_id, i)
+	}
+
+	// fmt.eprintfln("%#v", tkc.index)
 }

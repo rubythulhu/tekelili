@@ -3,11 +3,6 @@ package tekelili
 import mcp "../vendor/yith/mcp"
 import lua "vendor:lua/5.4"
 
-Tekelili_Content :: struct {
-	characters: [dynamic]Character,
-	scenarios:  [dynamic]Scenario,
-	packs:      [dynamic]Pack,
-}
 Tekelili :: struct {
 	tk_content: Tekelili_Content,
 	mcp_server: mcp.Server,
@@ -20,6 +15,7 @@ make_tekelili :: proc() -> (tk: Tekelili) {
 	tk.mcp_server = mcp.make_server(NAME, DESC, VERSION)
 	mcp.add_custom_data(&tk.mcp_server, "tk_content", &tk.tk_content)
 	load_builtin_content(&tk.tk_content)
+	index_content(&tk.tk_content)
 	return
 }
 
@@ -39,4 +35,9 @@ tk_content_from_sandbox_lua :: proc(state: ^lua.State) -> ^Tekelili_Content {
 
 start_tekelili :: proc(tk: ^Tekelili) {
 	mcp.start_stdio(&tk.mcp_server)
+}
+
+destroy_tekelili :: proc(tk: ^Tekelili) {
+	mcp.destroy_server(&tk.mcp_server)
+	destroy_tekelili_content(&tk.tk_content)
 }
