@@ -21,41 +21,41 @@ GREEN :: ansi.CSI + ansi.FG_GREEN + ";" + ansi.BOLD + ansi.SGR
 
 @(private = "file")
 parse_builtin_pack :: proc(tkc: ^Tekelili_Content, id: int, path: string, data: string) {
-  when #config(builtin_debug, false) {
-    fmt.eprintfln(GREEN + "-> [pack] %s (%d)" + RESET, path, id)
-  }
-  item, err := parse_pack(data)
-  if err != .None {
-    fmt.eprintln(RED + "!! [ERROR] PACK" + RESET, err, path)
-  }
-  append(&tkc.packs, item)
-  return
+	when #config(builtin_debug, false) {
+		fmt.eprintfln(GREEN + "-> [pack] %s (%d)" + RESET, path, id)
+	}
+	item, err := parse_pack(data)
+	if err != .None {
+		fmt.eprintln(RED + "!! [ERROR] PACK" + RESET, err, path)
+	}
+	append(&tkc.packs, item)
+	return
 }
 
 @(private = "file")
 parse_builtin_character :: proc(tkc: ^Tekelili_Content, id: int, path: string, data: string) {
-  when #config(builtin_debug, false) {
-    fmt.eprintfln(CYAN + "-> [character] %s (%d)" + RESET, path, id)
-  }
-  item, err := parse_character(data)
-  if err != .None {
-    fmt.eprintln(RED + "!! [ERROR] CHARACTER" + RESET, err, path)
-  }
-  append(&tkc.characters, item)
-  return
+	when #config(builtin_debug, false) {
+		fmt.eprintfln(CYAN + "-> [character] %s (%d)" + RESET, path, id)
+	}
+	item, err := parse_character(data)
+	if err != .None {
+		fmt.eprintln(RED + "!! [ERROR] CHARACTER" + RESET, err, path)
+	}
+	append(&tkc.characters, item)
+	return
 }
 
 @(private = "file")
 parse_builtin_scenario :: proc(tkc: ^Tekelili_Content, id: int, path: string, data: string) {
-  when #config(builtin_debug, false) {
-    fmt.eprintfln(BLUE + "-> [scenario] %s (%d)" + RESET, path, id)
-  }
-  item, err := parse_scenario(data)
-  if err != .None {
-    fmt.eprintln(RED + "!! [ERROR] SCENARIO" + RESET, err, path)
-  }
-  append(&tkc.scenarios, item)
-  return
+	when #config(builtin_debug, false) {
+		fmt.eprintfln(BLUE + "-> [scenario] %s (%d)" + RESET, path, id)
+	}
+	item, err := parse_scenario(data)
+	if err != .None {
+		fmt.eprintln(RED + "!! [ERROR] SCENARIO" + RESET, err, path)
+	}
+	append(&tkc.scenarios, item)
+	return
 }
 
 @(private = "file")
@@ -379,10 +379,10 @@ load_builtin_content :: proc(tkc: ^Tekelili_Content, except: []string = {}) {
 	}
 
 
-  when #config(builtin_debug, false) {
-    fmt.eprintln("-> Packs: ", len(tkc.packs))
-    fmt.eprintln("-> Characters: ", len(tkc.characters))
-    fmt.eprintln("-> Scenarios: ", len(tkc.scenarios))
-  }
+	when #config(builtin_debug, false) {
+		fmt.eprintln("-> Packs      : ", len(tkc.packs))
+		fmt.eprintln("-> Characters : ", len(tkc.characters))
+		fmt.eprintln("-> Scenarios  : ", len(tkc.scenarios))
+	}
 
 }
