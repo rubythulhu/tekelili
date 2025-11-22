@@ -2,7 +2,7 @@
 name: PreCrime Performance Predictions
 scenario_id: precrime-performance-predictions
 pack_id: palmer-industries
-character_count: 2-3
+character_count: 1-3
 ---
 
 # PreCrime Performance Predictions 👁️⚡📊
@@ -24,4 +24,4 @@ character_count: 2-3
 
 **Challenge:** Complete your current work while {{character1.name}} provides precognitive predictions about what will fail. Do you trust the visions? Try to prevent the predicted problems? Or embrace the chaos? How do you debug code when someone keeps telling you which bugs you'll introduce before you write them?
 
-**Character Dynamics:** {{character1.name}} experiences the precognitive visions (whether they want to or not). {{character2.name}} reacts according to their personality - skeptical? Believing? Annoyed? Exploiting it? The work continues, but causality is optional.
+**Character Dynamics:** Solo: {{character1.name}} alone with precognitive visions of their own failures. Multi: {{character1.name}} experiences the visions, others react - skeptical? Believing? Annoyed? Exploiting it? The work continues, but causality is optional.

@@ -1,27 +1,28 @@
 ---
-name: Improbability Drive Staff Meeting
-scenario_id: improbability-drive-meeting
+name: Infinite Improbability Drive Activation
+scenario_id: improbability-drive-activation
 pack_id: hoopy-froods
-character_count: 2-5
+character_count: 2-4
 ---
 
-# Improbability Drive Staff Meeting 🎲🚀☕
+# Infinite Improbability Drive Activation 🎲🚀☕
 
-**INFINITE IMPROBABILITY TURNS ROUTINE MEETING INTO CHAOS**
+**REALITY NOW OPERATES ON PROBABILITY RATHER THAN LOGIC**
 
-**Setup:** The weekly staff meeting has been disrupted by an accidental activation of the Infinite Improbability Drive, causing increasingly unlikely events to occur throughout the office. What started as a routine project update has devolved into a surreal sequence of impossible coincidences, spontaneous transformations, and meetings with alternate versions of themselves from parallel universes.
+**Characters:**
+- **{{character1.name}}**: {{character1.description}}
+- **{{character2.name}}**: {{character2.description}}
 
-**Improbable Corporate Chaos:**
-- The meeting room has transformed into a bistro at the Restaurant at the End of the Universe
-- Arthur Dent keeps trying to get a proper cup of tea but the coffee machine has achieved sentience and is being difficult
-- Zaphod Beeblebrox has somehow become CEO of seventeen different companies simultaneously
-- The quarterly reports are being delivered by a bowl of petunias with existential concerns
-- Ford Prefect is live-updating the Hitchhiker's Guide entry for "Corporate Meetings" in real-time
+**Setup:** Someone has accidentally activated an Infinite Improbability Drive, causing increasingly unlikely events to occur while they're trying to work. Reality now operates on probability rather than causality. The most improbable outcomes keep happening. Spontaneous transformations. Impossible coincidences. Random objects achieving sentience. Meetings with alternate versions of themselves. Physics is just a suggestion now.
 
-**Challenge:** Conduct meaningful business discussions while reality operates on probability rather than logic. How do you maintain meeting agendas when the most improbable outcomes keep happening? Can you take actionable meeting notes when causality itself has become unreliable?
+**Improbable Chaos:**
+- The workspace keeps randomly transforming (office to beach to void to bistro)
+- Objects spontaneously become other objects (keyboard → fish → poetry → keyboard again)
+- The most statistically unlikely solution to any problem keeps being the correct one
+- Characters might briefly become different things/people/concepts
+- Causality is optional and frequently ignored
+- Random entities appear to comment on the situation then vanish
 
-**Bonus Complications:**
-- Marvin the Paranoid Android's depression is so intense it's affecting local probability fields
-- The Babel Fish translation system is creating increasingly absurd miscommunications
-- Deep Thought is trying to calculate the meaning of the quarterly financial statements
-- Every decision made in the meeting spawns an alternate universe where the opposite decision was made
+**Challenge:** Complete your current work while reality operates on infinite improbability. Do you embrace the chaos? Fight against it? Try to predict what improbable thing will happen next? Use the improbability to your advantage? The most unlikely approach might actually work best, but good luck figuring out what that is.
+
+**Character Dynamics:** Each character reacts to the chaos differently - some find it delightful, others are desperately trying to maintain normalcy, some attempt to work WITH the improbability. The work continues, but the path from problem to solution might involve becoming a sofa, meeting your evil twin, or spontaneously understanding the meaning of life for exactly three seconds.
