@@ -1,6 +1,6 @@
-[submodule "vendor/miskatonic-mcp"]
-	path = vendor/miskatonic-mcp
-	url = git@github.com:rlyeh-dev/miskatonic-mcp.git
 [submodule "vendor/back"]
 	path = vendor/back
 	url = git@github.com:laytan/back.git
+[submodule "vendor/yith"]
+	path = vendor/yith
+	url = git@github.com:rlyeh-dev/yith.git
