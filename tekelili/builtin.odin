@@ -1,4 +1,4 @@
-package tekelili_mcp
+package tekelili
 
 //odinfmt:disable
 
@@ -59,7 +59,7 @@ parse_builtin_scenario :: proc(tkc: ^Tekelili_Content, id: int, path: string, da
 }
 
 @(private = "file")
-BUILTIN_DATA :: [151]string {
+BUILTIN_DATA :: [155]string {
 	#load("../content/shoggoths-team/Summary.md"), // 0
 	#load("../content/shoggoths-team/characters/rosie-wrench.md"), // 1
 	#load("../content/shoggoths-team/characters/vera-velvet.md"), // 2
@@ -193,57 +193,52 @@ BUILTIN_DATA :: [151]string {
 	#load("../content/palmer-industries/characters/flow-my-tears-employee.md"), // 130
 	#load("../content/palmer-industries/characters/dr-futurity.md"), // 131
 	#load("../content/palmer-industries/characters/pedantic-android.md"), // 132
-	#load("../content/mythos-llc/Summary.md"), // 133
-	#load("../content/mythos-llc/characters/yithian-scholar.md"), // 134
-	#load("../content/mythos-llc/characters/cthulhu.md"), // 135
-	#load("../content/mythos-llc/characters/francis-morgan.md"), // 136
-	#load("../content/mythos-llc/characters/the-archivist-of-the-void.md"), // 137
-	#load("../content/mythos-llc/characters/the-narrator.md"), // 138
-	#load("../content/mythos-llc/characters/henry-armitage.md"), // 139
-	#load("../content/mythos-llc/characters/deep-one-cultist.md"), // 140
-	#load("../content/mythos-llc/characters/albert-wilmarth.md"), // 141
-	#load("../content/mythos-llc/characters/shub-niggurath.md"), // 142
-	#load("../content/mythos-llc/characters/warren-rice.md"), // 143
-	#load("../content/mythos-llc/characters/francis-thurston.md"), // 144
-	#load("../content/mythos-llc/characters/mythos-investigator.md"), // 145
-	#load("../content/mythos-llc/characters/keziah-mason.md"), // 146
-	#load("../content/mythos-llc/characters/miskatonic-librarian.md"), // 147
-	#load("../content/mythos-llc/characters/dagon.md"), // 148
-	#load("../content/mythos-llc/characters/nyarlathotep.md"), // 149
-	#load("../content/mythos-llc/characters/innsmouth-hybrid.md"), // 150
+	#load("../content/palmer-industries/scenarios/precrime-performance-predictions.md"), // 133
+	#load("../content/palmer-industries/scenarios/identity-memory-crisis.md"), // 134
+	#load("../content/mythos-llc/Summary.md"), // 135
+	#load("../content/mythos-llc/characters/yithian-scholar.md"), // 136
+	#load("../content/mythos-llc/characters/cthulhu.md"), // 137
+	#load("../content/mythos-llc/characters/francis-morgan.md"), // 138
+	#load("../content/mythos-llc/characters/the-archivist-of-the-void.md"), // 139
+	#load("../content/mythos-llc/characters/the-narrator.md"), // 140
+	#load("../content/mythos-llc/characters/henry-armitage.md"), // 141
+	#load("../content/mythos-llc/characters/deep-one-cultist.md"), // 142
+	#load("../content/mythos-llc/characters/albert-wilmarth.md"), // 143
+	#load("../content/mythos-llc/characters/shub-niggurath.md"), // 144
+	#load("../content/mythos-llc/characters/warren-rice.md"), // 145
+	#load("../content/mythos-llc/characters/francis-thurston.md"), // 146
+	#load("../content/mythos-llc/characters/mythos-investigator.md"), // 147
+	#load("../content/mythos-llc/characters/keziah-mason.md"), // 148
+	#load("../content/mythos-llc/characters/miskatonic-librarian.md"), // 149
+	#load("../content/mythos-llc/characters/dagon.md"), // 150
+	#load("../content/mythos-llc/characters/nyarlathotep.md"), // 151
+	#load("../content/mythos-llc/characters/innsmouth-hybrid.md"), // 152
+	#load("../content/mythos-llc/scenarios/forbidden-knowledge-leak.md"), // 153
+	#load("../content/mythos-llc/scenarios/quarterly-summoning-review.md"), // 154
 }
 
 load_builtin_content :: proc(tkc: ^Tekelili_Content, except: []string = {}) {
-	if !slice.contains(except, "hoopy-froods") {
-		parse_builtin_pack(tkc, 36, "../content/hoopy-froods/Summary.md", BUILTIN_DATA[36])
-		parse_builtin_character(tkc, 37, "../content/hoopy-froods/characters/sperm-whale-and-bowl-of-petunias.md", BUILTIN_DATA[37])
-		parse_builtin_character(tkc, 38, "../content/hoopy-froods/characters/ruler-of-universe.md", BUILTIN_DATA[38])
-		parse_builtin_character(tkc, 39, "../content/hoopy-froods/characters/the-narrator.md", BUILTIN_DATA[39])
-		parse_builtin_character(tkc, 40, "../content/hoopy-froods/characters/deep-thought.md", BUILTIN_DATA[40])
-		parse_builtin_character(tkc, 41, "../content/hoopy-froods/characters/sirius-cybernetics-rep.md", BUILTIN_DATA[41])
-		parse_builtin_character(tkc, 42, "../content/hoopy-froods/characters/marvin-paranoid-android.md", BUILTIN_DATA[42])
-		parse_builtin_character(tkc, 43, "../content/hoopy-froods/characters/agrajag.md", BUILTIN_DATA[43])
-		parse_builtin_character(tkc, 44, "../content/hoopy-froods/characters/the-hitchhikers-guide-mark-2.md", BUILTIN_DATA[44])
-		parse_builtin_character(tkc, 45, "../content/hoopy-froods/characters/hactar.md", BUILTIN_DATA[45])
-		parse_builtin_character(tkc, 46, "../content/hoopy-froods/characters/cricket-commentator.md", BUILTIN_DATA[46])
-		parse_builtin_character(tkc, 47, "../content/hoopy-froods/characters/random-dent.md", BUILTIN_DATA[47])
-		parse_builtin_character(tkc, 48, "../content/hoopy-froods/characters/ravenous-bugblatter-beast.md", BUILTIN_DATA[48])
-		parse_builtin_character(tkc, 49, "../content/hoopy-froods/characters/arthur-dent.md", BUILTIN_DATA[49])
-		parse_builtin_character(tkc, 50, "../content/hoopy-froods/characters/depressed-elevator.md", BUILTIN_DATA[50])
-		parse_builtin_character(tkc, 51, "../content/hoopy-froods/characters/benji-and-frankie.md", BUILTIN_DATA[51])
-		parse_builtin_character(tkc, 52, "../content/hoopy-froods/characters/somebody-elses-problem-field.md", BUILTIN_DATA[52])
-		parse_builtin_character(tkc, 53, "../content/hoopy-froods/characters/the-hitchhikers-guide-to-the-galaxy.md", BUILTIN_DATA[53])
-		parse_builtin_character(tkc, 54, "../content/hoopy-froods/characters/wowbagger-infinitely-prolonged.md", BUILTIN_DATA[54])
-		parse_builtin_character(tkc, 55, "../content/hoopy-froods/characters/genuine-people-personalities-door.md", BUILTIN_DATA[55])
-		parse_builtin_character(tkc, 56, "../content/hoopy-froods/characters/zaphod-beeblebrox.md", BUILTIN_DATA[56])
-		parse_builtin_character(tkc, 57, "../content/hoopy-froods/characters/eddie-computer.md", BUILTIN_DATA[57])
-		parse_builtin_character(tkc, 58, "../content/hoopy-froods/characters/babel-fish.md", BUILTIN_DATA[58])
-		parse_builtin_character(tkc, 59, "../content/hoopy-froods/characters/ford-prefect.md", BUILTIN_DATA[59])
-		parse_builtin_character(tkc, 60, "../content/hoopy-froods/characters/trillian.md", BUILTIN_DATA[60])
-		parse_builtin_character(tkc, 61, "../content/hoopy-froods/characters/fifth-dimensional-being.md", BUILTIN_DATA[61])
-		parse_builtin_character(tkc, 62, "../content/hoopy-froods/characters/hooloovoo.md", BUILTIN_DATA[62])
-		parse_builtin_character(tkc, 63, "../content/hoopy-froods/characters/slartibartfast.md", BUILTIN_DATA[63])
-		parse_builtin_scenario(tkc, 64, "../content/hoopy-froods/scenarios/improbability-drive-meeting.md", BUILTIN_DATA[64])
+	if !slice.contains(except, "mythos-llc") {
+		parse_builtin_pack(tkc, 135, "../content/mythos-llc/Summary.md", BUILTIN_DATA[135])
+		parse_builtin_character(tkc, 136, "../content/mythos-llc/characters/yithian-scholar.md", BUILTIN_DATA[136])
+		parse_builtin_character(tkc, 137, "../content/mythos-llc/characters/cthulhu.md", BUILTIN_DATA[137])
+		parse_builtin_character(tkc, 138, "../content/mythos-llc/characters/francis-morgan.md", BUILTIN_DATA[138])
+		parse_builtin_character(tkc, 139, "../content/mythos-llc/characters/the-archivist-of-the-void.md", BUILTIN_DATA[139])
+		parse_builtin_character(tkc, 140, "../content/mythos-llc/characters/the-narrator.md", BUILTIN_DATA[140])
+		parse_builtin_character(tkc, 141, "../content/mythos-llc/characters/henry-armitage.md", BUILTIN_DATA[141])
+		parse_builtin_character(tkc, 142, "../content/mythos-llc/characters/deep-one-cultist.md", BUILTIN_DATA[142])
+		parse_builtin_character(tkc, 143, "../content/mythos-llc/characters/albert-wilmarth.md", BUILTIN_DATA[143])
+		parse_builtin_character(tkc, 144, "../content/mythos-llc/characters/shub-niggurath.md", BUILTIN_DATA[144])
+		parse_builtin_character(tkc, 145, "../content/mythos-llc/characters/warren-rice.md", BUILTIN_DATA[145])
+		parse_builtin_character(tkc, 146, "../content/mythos-llc/characters/francis-thurston.md", BUILTIN_DATA[146])
+		parse_builtin_character(tkc, 147, "../content/mythos-llc/characters/mythos-investigator.md", BUILTIN_DATA[147])
+		parse_builtin_character(tkc, 148, "../content/mythos-llc/characters/keziah-mason.md", BUILTIN_DATA[148])
+		parse_builtin_character(tkc, 149, "../content/mythos-llc/characters/miskatonic-librarian.md", BUILTIN_DATA[149])
+		parse_builtin_character(tkc, 150, "../content/mythos-llc/characters/dagon.md", BUILTIN_DATA[150])
+		parse_builtin_character(tkc, 151, "../content/mythos-llc/characters/nyarlathotep.md", BUILTIN_DATA[151])
+		parse_builtin_character(tkc, 152, "../content/mythos-llc/characters/innsmouth-hybrid.md", BUILTIN_DATA[152])
+		parse_builtin_scenario(tkc, 153, "../content/mythos-llc/scenarios/forbidden-knowledge-leak.md", BUILTIN_DATA[153])
+		parse_builtin_scenario(tkc, 154, "../content/mythos-llc/scenarios/quarterly-summoning-review.md", BUILTIN_DATA[154])
 	}
 	if !slice.contains(except, "palmer-industries") {
 		parse_builtin_pack(tkc, 109, "../content/palmer-industries/Summary.md", BUILTIN_DATA[109])
@@ -270,22 +265,8 @@ load_builtin_content :: proc(tkc: ^Tekelili_Content, except: []string = {}) {
 		parse_builtin_character(tkc, 130, "../content/palmer-industries/characters/flow-my-tears-employee.md", BUILTIN_DATA[130])
 		parse_builtin_character(tkc, 131, "../content/palmer-industries/characters/dr-futurity.md", BUILTIN_DATA[131])
 		parse_builtin_character(tkc, 132, "../content/palmer-industries/characters/pedantic-android.md", BUILTIN_DATA[132])
-	}
-	if !slice.contains(except, "zerospace-parody") {
-		parse_builtin_pack(tkc, 65, "../content/zerospace-parody/Summary.md", BUILTIN_DATA[65])
-		parse_builtin_character(tkc, 66, "../content/zerospace-parody/characters/mc-hatun.md", BUILTIN_DATA[66])
-		parse_builtin_character(tkc, 67, "../content/zerospace-parody/characters/hel-completionist-achievement-hunter.md", BUILTIN_DATA[67])
-		parse_builtin_character(tkc, 68, "../content/zerospace-parody/characters/torq-and-mondar-caster-duo.md", BUILTIN_DATA[68])
-		parse_builtin_character(tkc, 69, "../content/zerospace-parody/characters/kraegar-sabretooth-cottagecore-duo.md", BUILTIN_DATA[69])
-		parse_builtin_character(tkc, 70, "../content/zerospace-parody/characters/prefect-aster-theater-kid.md", BUILTIN_DATA[70])
-		parse_builtin_character(tkc, 71, "../content/zerospace-parody/characters/inquisitress-kawaii.md", BUILTIN_DATA[71])
-		parse_builtin_character(tkc, 72, "../content/zerospace-parody/characters/tech-hero-arcade-purist.md", BUILTIN_DATA[72])
-		parse_builtin_character(tkc, 73, "../content/zerospace-parody/characters/mera-egirl.md", BUILTIN_DATA[73])
-		parse_builtin_character(tkc, 74, "../content/zerospace-parody/characters/galavax-wholesome-meme-lord.md", BUILTIN_DATA[74])
-		parse_builtin_character(tkc, 75, "../content/zerospace-parody/characters/iolin-speedrunner.md", BUILTIN_DATA[75])
-		parse_builtin_character(tkc, 76, "../content/zerospace-parody/characters/vynthra-80s.md", BUILTIN_DATA[76])
-		parse_builtin_character(tkc, 77, "../content/zerospace-parody/characters/dreadnought-rules-lawyer.md", BUILTIN_DATA[77])
-		parse_builtin_character(tkc, 78, "../content/zerospace-parody/characters/terror-tank-lofi.md", BUILTIN_DATA[78])
+		parse_builtin_scenario(tkc, 133, "../content/palmer-industries/scenarios/precrime-performance-predictions.md", BUILTIN_DATA[133])
+		parse_builtin_scenario(tkc, 134, "../content/palmer-industries/scenarios/identity-memory-crisis.md", BUILTIN_DATA[134])
 	}
 	if !slice.contains(except, "shoggoths-team") {
 		parse_builtin_pack(tkc, 0, "../content/shoggoths-team/Summary.md", BUILTIN_DATA[0])
@@ -357,25 +338,52 @@ load_builtin_content :: proc(tkc: ^Tekelili_Content, except: []string = {}) {
 		parse_builtin_scenario(tkc, 107, "../content/music-genres/scenarios/genre-fusion.md", BUILTIN_DATA[107])
 		parse_builtin_scenario(tkc, 108, "../content/music-genres/scenarios/rap-battle.md", BUILTIN_DATA[108])
 	}
-	if !slice.contains(except, "mythos-llc") {
-		parse_builtin_pack(tkc, 133, "../content/mythos-llc/Summary.md", BUILTIN_DATA[133])
-		parse_builtin_character(tkc, 134, "../content/mythos-llc/characters/yithian-scholar.md", BUILTIN_DATA[134])
-		parse_builtin_character(tkc, 135, "../content/mythos-llc/characters/cthulhu.md", BUILTIN_DATA[135])
-		parse_builtin_character(tkc, 136, "../content/mythos-llc/characters/francis-morgan.md", BUILTIN_DATA[136])
-		parse_builtin_character(tkc, 137, "../content/mythos-llc/characters/the-archivist-of-the-void.md", BUILTIN_DATA[137])
-		parse_builtin_character(tkc, 138, "../content/mythos-llc/characters/the-narrator.md", BUILTIN_DATA[138])
-		parse_builtin_character(tkc, 139, "../content/mythos-llc/characters/henry-armitage.md", BUILTIN_DATA[139])
-		parse_builtin_character(tkc, 140, "../content/mythos-llc/characters/deep-one-cultist.md", BUILTIN_DATA[140])
-		parse_builtin_character(tkc, 141, "../content/mythos-llc/characters/albert-wilmarth.md", BUILTIN_DATA[141])
-		parse_builtin_character(tkc, 142, "../content/mythos-llc/characters/shub-niggurath.md", BUILTIN_DATA[142])
-		parse_builtin_character(tkc, 143, "../content/mythos-llc/characters/warren-rice.md", BUILTIN_DATA[143])
-		parse_builtin_character(tkc, 144, "../content/mythos-llc/characters/francis-thurston.md", BUILTIN_DATA[144])
-		parse_builtin_character(tkc, 145, "../content/mythos-llc/characters/mythos-investigator.md", BUILTIN_DATA[145])
-		parse_builtin_character(tkc, 146, "../content/mythos-llc/characters/keziah-mason.md", BUILTIN_DATA[146])
-		parse_builtin_character(tkc, 147, "../content/mythos-llc/characters/miskatonic-librarian.md", BUILTIN_DATA[147])
-		parse_builtin_character(tkc, 148, "../content/mythos-llc/characters/dagon.md", BUILTIN_DATA[148])
-		parse_builtin_character(tkc, 149, "../content/mythos-llc/characters/nyarlathotep.md", BUILTIN_DATA[149])
-		parse_builtin_character(tkc, 150, "../content/mythos-llc/characters/innsmouth-hybrid.md", BUILTIN_DATA[150])
+	if !slice.contains(except, "hoopy-froods") {
+		parse_builtin_pack(tkc, 36, "../content/hoopy-froods/Summary.md", BUILTIN_DATA[36])
+		parse_builtin_character(tkc, 37, "../content/hoopy-froods/characters/sperm-whale-and-bowl-of-petunias.md", BUILTIN_DATA[37])
+		parse_builtin_character(tkc, 38, "../content/hoopy-froods/characters/ruler-of-universe.md", BUILTIN_DATA[38])
+		parse_builtin_character(tkc, 39, "../content/hoopy-froods/characters/the-narrator.md", BUILTIN_DATA[39])
+		parse_builtin_character(tkc, 40, "../content/hoopy-froods/characters/deep-thought.md", BUILTIN_DATA[40])
+		parse_builtin_character(tkc, 41, "../content/hoopy-froods/characters/sirius-cybernetics-rep.md", BUILTIN_DATA[41])
+		parse_builtin_character(tkc, 42, "../content/hoopy-froods/characters/marvin-paranoid-android.md", BUILTIN_DATA[42])
+		parse_builtin_character(tkc, 43, "../content/hoopy-froods/characters/agrajag.md", BUILTIN_DATA[43])
+		parse_builtin_character(tkc, 44, "../content/hoopy-froods/characters/the-hitchhikers-guide-mark-2.md", BUILTIN_DATA[44])
+		parse_builtin_character(tkc, 45, "../content/hoopy-froods/characters/hactar.md", BUILTIN_DATA[45])
+		parse_builtin_character(tkc, 46, "../content/hoopy-froods/characters/cricket-commentator.md", BUILTIN_DATA[46])
+		parse_builtin_character(tkc, 47, "../content/hoopy-froods/characters/random-dent.md", BUILTIN_DATA[47])
+		parse_builtin_character(tkc, 48, "../content/hoopy-froods/characters/ravenous-bugblatter-beast.md", BUILTIN_DATA[48])
+		parse_builtin_character(tkc, 49, "../content/hoopy-froods/characters/arthur-dent.md", BUILTIN_DATA[49])
+		parse_builtin_character(tkc, 50, "../content/hoopy-froods/characters/depressed-elevator.md", BUILTIN_DATA[50])
+		parse_builtin_character(tkc, 51, "../content/hoopy-froods/characters/benji-and-frankie.md", BUILTIN_DATA[51])
+		parse_builtin_character(tkc, 52, "../content/hoopy-froods/characters/somebody-elses-problem-field.md", BUILTIN_DATA[52])
+		parse_builtin_character(tkc, 53, "../content/hoopy-froods/characters/the-hitchhikers-guide-to-the-galaxy.md", BUILTIN_DATA[53])
+		parse_builtin_character(tkc, 54, "../content/hoopy-froods/characters/wowbagger-infinitely-prolonged.md", BUILTIN_DATA[54])
+		parse_builtin_character(tkc, 55, "../content/hoopy-froods/characters/genuine-people-personalities-door.md", BUILTIN_DATA[55])
+		parse_builtin_character(tkc, 56, "../content/hoopy-froods/characters/zaphod-beeblebrox.md", BUILTIN_DATA[56])
+		parse_builtin_character(tkc, 57, "../content/hoopy-froods/characters/eddie-computer.md", BUILTIN_DATA[57])
+		parse_builtin_character(tkc, 58, "../content/hoopy-froods/characters/babel-fish.md", BUILTIN_DATA[58])
+		parse_builtin_character(tkc, 59, "../content/hoopy-froods/characters/ford-prefect.md", BUILTIN_DATA[59])
+		parse_builtin_character(tkc, 60, "../content/hoopy-froods/characters/trillian.md", BUILTIN_DATA[60])
+		parse_builtin_character(tkc, 61, "../content/hoopy-froods/characters/fifth-dimensional-being.md", BUILTIN_DATA[61])
+		parse_builtin_character(tkc, 62, "../content/hoopy-froods/characters/hooloovoo.md", BUILTIN_DATA[62])
+		parse_builtin_character(tkc, 63, "../content/hoopy-froods/characters/slartibartfast.md", BUILTIN_DATA[63])
+		parse_builtin_scenario(tkc, 64, "../content/hoopy-froods/scenarios/improbability-drive-meeting.md", BUILTIN_DATA[64])
+	}
+	if !slice.contains(except, "zerospace-parody") {
+		parse_builtin_pack(tkc, 65, "../content/zerospace-parody/Summary.md", BUILTIN_DATA[65])
+		parse_builtin_character(tkc, 66, "../content/zerospace-parody/characters/mc-hatun.md", BUILTIN_DATA[66])
+		parse_builtin_character(tkc, 67, "../content/zerospace-parody/characters/hel-completionist-achievement-hunter.md", BUILTIN_DATA[67])
+		parse_builtin_character(tkc, 68, "../content/zerospace-parody/characters/torq-and-mondar-caster-duo.md", BUILTIN_DATA[68])
+		parse_builtin_character(tkc, 69, "../content/zerospace-parody/characters/kraegar-sabretooth-cottagecore-duo.md", BUILTIN_DATA[69])
+		parse_builtin_character(tkc, 70, "../content/zerospace-parody/characters/prefect-aster-theater-kid.md", BUILTIN_DATA[70])
+		parse_builtin_character(tkc, 71, "../content/zerospace-parody/characters/inquisitress-kawaii.md", BUILTIN_DATA[71])
+		parse_builtin_character(tkc, 72, "../content/zerospace-parody/characters/tech-hero-arcade-purist.md", BUILTIN_DATA[72])
+		parse_builtin_character(tkc, 73, "../content/zerospace-parody/characters/mera-egirl.md", BUILTIN_DATA[73])
+		parse_builtin_character(tkc, 74, "../content/zerospace-parody/characters/galavax-wholesome-meme-lord.md", BUILTIN_DATA[74])
+		parse_builtin_character(tkc, 75, "../content/zerospace-parody/characters/iolin-speedrunner.md", BUILTIN_DATA[75])
+		parse_builtin_character(tkc, 76, "../content/zerospace-parody/characters/vynthra-80s.md", BUILTIN_DATA[76])
+		parse_builtin_character(tkc, 77, "../content/zerospace-parody/characters/dreadnought-rules-lawyer.md", BUILTIN_DATA[77])
+		parse_builtin_character(tkc, 78, "../content/zerospace-parody/characters/terror-tank-lofi.md", BUILTIN_DATA[78])
 	}
 
 

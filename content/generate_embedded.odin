@@ -50,7 +50,7 @@ COUNTS ::
 	"\n"
 
 
-PREAMBLES :: `package tekelili_mcp
+PREAMBLES :: `package tekelili
 
 //odinfmt:disable
 
