@@ -4,6 +4,6 @@
 [submodule "vendor/yith"]
 	path = vendor/yith
 	url = git@github.com:rlyeh-dev/yith.git
-[submodule "vendor/odin-tfidf"]
-	path = vendor/odin-tfidf
+[submodule "vendor/tfidf"]
+	path = vendor/tfidf
 	url = git@github.com:rubythulhu/odin-tfidf.git

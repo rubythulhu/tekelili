@@ -29,8 +29,14 @@ main :: proc() {
 	}
 
 	tk := make_tekelili()
+	char, ok := random_character(&tk.tk_content, "shoggoths-team")
+	prompt := render_sign_in_prompt(char)
+	defer delete(prompt)
+	fmt.print(prompt)
+	results := search_characters(&tk.tk_content, "fountain ghost mall librarian researcher", 10)
+	fmt.printfln("%#v", results)
+	fmt.print(search_characters_txt(&tk.tk_content, results))
 	destroy_tekelili(&tk)
-
 }
 
 

@@ -1,21 +1,17 @@
 package tekelili
 
+import srch "../vendor/tfidf"
 import "core:fmt"
 import "core:os"
 import "core:slice"
 import "core:strconv"
 import "core:strings"
 
-// Content_Type :: enum {
-// 	Character,
-// 	Scenario,
-// 	Pack,
-// }
-
-// All_Index_Value :: struct {
-// 	type:     Content_Type,
-// 	position: int,
-// }
+Any_Content :: union {
+	Character,
+	Scenario,
+	Pack,
+}
 
 Tekelili_Content :: struct {
 	characters: [dynamic]Character,
@@ -29,6 +25,13 @@ Tekelili_Content :: struct {
 		packs:           map[string][dynamic]int,
 		pack_characters: map[string][dynamic]int,
 		pack_scenarios:  map[string][dynamic]int,
+	},
+	// also-fast tfidf
+	search:     struct {
+		characters: srch.Tfidf,
+		scenarios:  srch.Tfidf,
+		packs:      srch.Tfidf,
+		combined:   srch.Tfidf,
 	},
 }
 destroy_tekelili_content :: proc(tkc: ^Tekelili_Content) {
@@ -303,25 +306,55 @@ add_to_index :: proc(m: ^map[$Key][dynamic]$Item, key: Key, item: Item) {
 }
 
 index_content :: proc(tkc: ^Tekelili_Content) {
-	for p, i in tkc.packs {
+	srch.init_tfidf(&tkc.search.combined)
+	srch.init_tfidf(&tkc.search.packs)
+	srch.init_tfidf(&tkc.search.characters)
+	srch.init_tfidf(&tkc.search.scenarios)
+
+	for &p, i in tkc.packs {
 		add_to_index(&tkc.index.packs, p.pack_id, i)
-		// tkc.index.pack_chars[p.pack_id] = make([dynamic]int)
-		// tkc.index.pack_scenarios[p.pack_id] = make([dynamic]int)
+		ac: Any_Content = p
+		srch.add_document(&tkc.search.packs, i, p.pack_id, p.description, rawptr(&p))
+		srch.add_document(&tkc.search.combined, i, p.pack_id, p.description, rawptr(&ac))
 	}
 
-	for c, i in tkc.characters {
+	for &c, i in tkc.characters {
+		ac: Any_Content = c
+		fmt.eprintln(c.name, i)
+		if strings.starts_with(c.character_id, "mall") {
+			fmt.eprintfln("%#v", c)
+		}
 		add_to_index(&tkc.index.characters, c.character_id, i)
 		add_to_index(&tkc.index.characters, c.fqid, i)
 		add_to_index(&tkc.index.characters, c.long_id, i)
 		add_to_index(&tkc.index.pack_characters, c.pack_id, i)
+		srch.add_document(&tkc.search.characters, i, c.long_id, c.base_prompt, rawptr(&c))
+		srch.add_document(&tkc.search.combined, i, c.fqid, c.base_prompt, rawptr(&ac))
 	}
 
-	for s, i in tkc.scenarios {
+	for &s, i in tkc.scenarios {
+		ac: Any_Content = s
 		add_to_index(&tkc.index.scenarios, s.scenario_id, i)
 		add_to_index(&tkc.index.scenarios, s.fqid, i)
 		add_to_index(&tkc.index.scenarios, s.long_id, i)
 		add_to_index(&tkc.index.pack_scenarios, s.pack_id, i)
+		srch.add_document(&tkc.search.scenarios, i, s.long_id, s.base_prompt, rawptr(&s))
+		srch.add_document(&tkc.search.combined, i, s.fqid, s.base_prompt, rawptr(&ac))
 	}
 
-	// fmt.eprintfln("%#v", tkc.index)
+	srch.build_index(&tkc.search.packs)
+	srch.build_index(&tkc.search.characters)
+	srch.build_index(&tkc.search.scenarios)
+	srch.build_index(&tkc.search.combined)
+
+	fmt.eprintfln(
+		"Characters: %d docs, %d words",
+		len(&tkc.search.characters.docs),
+		len(&tkc.search.characters.vocab.words),
+	)
+	fmt.eprintfln(
+		"Combined: %d docs, %d words",
+		len(&tkc.search.characters.docs),
+		len(&tkc.search.characters.vocab.words),
+	)
 }
