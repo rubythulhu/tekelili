@@ -1,8 +1,21 @@
 [
   {
     "adapter": "CodeLLDB",
-    "label": "Debug Example MCP Server",
+    "label": "Debug tekelili",
     "program": "$ZED_WORKTREE_ROOT/tekelili/tekelili",
+    "request": "launch",
+    "cwd": "$ZED_WORKTREE_ROOT/tekelili",
+    "build": {
+      "command": "odin",
+      "args": ["build", ".", "-debug"],
+      "cwd": "$ZED_WORKTREE_ROOT/tekelili"
+    }
+  },
+  {
+    "adapter": "CodeLLDB",
+    "label": "Debug tekelili (with eval call)",
+    "program": "$ZED_WORKTREE_ROOT/tekelili/tekelili",
+    "args": ["tools", "eval", "sign_in({as=\"$RANDOM\"})"],
     "request": "launch",
     "cwd": "$ZED_WORKTREE_ROOT/tekelili",
     "build": {

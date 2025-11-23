@@ -320,10 +320,6 @@ index_content :: proc(tkc: ^Tekelili_Content) {
 
 	for &c, i in tkc.characters {
 		ac: Any_Content = c
-		fmt.eprintln(c.name, i)
-		if strings.starts_with(c.character_id, "mall") {
-			fmt.eprintfln("%#v", c)
-		}
 		add_to_index(&tkc.index.characters, c.character_id, i)
 		add_to_index(&tkc.index.characters, c.fqid, i)
 		add_to_index(&tkc.index.characters, c.long_id, i)
@@ -347,14 +343,14 @@ index_content :: proc(tkc: ^Tekelili_Content) {
 	srch.build_index(&tkc.search.scenarios)
 	srch.build_index(&tkc.search.combined)
 
-	fmt.eprintfln(
-		"Characters: %d docs, %d words",
-		len(&tkc.search.characters.docs),
-		len(&tkc.search.characters.vocab.words),
-	)
-	fmt.eprintfln(
-		"Combined: %d docs, %d words",
-		len(&tkc.search.characters.docs),
-		len(&tkc.search.characters.vocab.words),
-	)
+	// fmt.eprintfln(
+	// 	"Characters: %d docs, %d words",
+	// 	len(&tkc.search.characters.docs),
+	// 	len(&tkc.search.characters.vocab.words),
+	// )
+	// fmt.eprintfln(
+	// 	"Combined: %d docs, %d words",
+	// 	len(&tkc.search.characters.docs),
+	// 	len(&tkc.search.characters.vocab.words),
+	// )
 }

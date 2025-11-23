@@ -14,20 +14,37 @@ Char_Sign_In :: struct {
 }
 Char_Search :: struct {
 	query:   string,
-	results: int,
+	count:   int,
 	noprint: bool,
 }
-// Char_Search_Out :: struct {
-// 	characters: []srch.Search_Result,
-// }
+Char_Info :: struct {
+	character_id, pack_id, fqid, name, description: string,
+}
+Char_Search_Result :: struct {
+	using info: Char_Info,
+	score:      f32,
+}
 None :: struct {}
 
-character_tools :: proc(sandbox: mcp.Sandbox_Init) {
+content_tools :: proc(srv: ^mcp.Server) {
+	SIGN_IN :: "sign_in"
+	SIGN_IN_DESC :: "Choose or be assigned an agent persona to start working"
+
+	CHAR_SEARCH :: "character_search"
+	CHAR_SEARCH_DESC :: "Find a character using a generic tf-idf search"
+
+	mcp.add_documentation(srv, SIGN_IN, SIGN_IN_DESC, #load("docs/sign_in.lua"))
+	mcp.add_documentation(srv, CHAR_SEARCH, CHAR_SEARCH_DESC, #load("docs/char_search.lua"))
+
+	mcp.setup(srv, proc(sb: mcp.Sandbox_Init) {
+		mcp.add_function(sb, Char_Sign_In, None, SIGN_IN, tool_sign_in)
+		mcp.add_function(sb, Char_Search, []Char_Search_Result, CHAR_SEARCH, tool_character_search)
+	})
 }
 
 tool_sign_in :: proc(params: Char_Sign_In, sandbox: mcp.Sandbox) -> (results: None) {
 	tkc := tk_content_from_sandbox(sandbox)
-	if params.as == "$RANDOM" {
+	if params.as == "$RANDOM" || params.as == "" {
 		character, ok := random_character(tkc, params.in_pack)
 		prompt := render_sign_in_prompt(character)
 		sandbox->print(prompt)
@@ -46,18 +63,33 @@ tool_sign_in :: proc(params: Char_Sign_In, sandbox: mcp.Sandbox) -> (results: No
 			}
 			return
 		}
+
 		sandbox->errorf("No character named %s was found.", params.as)
 	}
 	return
 }
 
-tool_character_search :: proc(params: Char_Search, sandbox: mcp.Sandbox) -> (results: []srch.Search_Result) {
+to_char_search_result :: proc(r: srch.Search_Result) -> Char_Search_Result {
+	ch := (^Character)(r.meta)
+	return Char_Search_Result {
+		name = ch.name,
+		character_id = ch.character_id,
+		pack_id = ch.pack_id,
+		fqid = ch.fqid,
+		score = r.score,
+	}
+}
+
+tool_character_search :: proc(params: Char_Search, sandbox: mcp.Sandbox) -> (results: []Char_Search_Result) {
 	tkc := tk_content_from_sandbox(sandbox)
 	if params.query == "" { sandbox->error("Missing query string"); return }
-	count := math.clamp(params.results, 1, 10)
+	count := math.clamp(params.count == 0 ? 4 : params.count, 1, 10)
 	res := search_characters(tkc, params.query, count)
-	if !params.noprint { sandbox->print(search_characters_txt(tkc, res)) }
-	results = res
+	if params.noprint {
+		results = slice.mapper(res, to_char_search_result)
+	} else {
+		sandbox->print(search_characters_txt(tkc, res))
+	}
 	return
 }
 
@@ -76,22 +108,26 @@ search_characters :: proc(tkc: ^Tekelili_Content, query: string, results := 10) 
 }
 
 render_sign_in_prompt :: proc(character: Character) -> (prompt: string) {
-	return fmt.aprintfln(PROMPT_TPL, character.fqid, character.base_prompt)
+	return fmt.aprintfln(CHARACTER_PROMPT_TPL, character.fqid, character.base_prompt)
 }
 
 get_character :: proc(tkc: ^Tekelili_Content, name_or_id: string) -> (chars: []Character, ok: bool) {
 	indices, found := tkc.index.characters[name_or_id]
 	count := len(indices)
 	chars = make([]Character, count)
-	for idx in indices {
-		chars[idx] = tkc.characters[idx]
+	for idx, i in indices {
+		chars[i] = tkc.characters[idx]
 	}
-	if count != 1 { ok = false }
+	if count == 1 { ok = true }
+	ﷲ := "lol"
+	fmt.eprintln(ﷲ)
 	return
 }
 
+
 random_character :: proc(tkc: ^Tekelili_Content, in_pack: string) -> (char: Character, ok: bool = true) {
 	if in_pack == "" {
+		chars := tkc.characters[:]
 		char = rand.choice(tkc.characters[:])
 		return
 	} else {
@@ -110,9 +146,7 @@ random_character :: proc(tkc: ^Tekelili_Content, in_pack: string) -> (char: Char
 	return
 }
 
-
-@(private = "file")
-PROMPT_TPL :: `
+CHARACTER_PROMPT_TPL :: `
 You have been signed in as %s. Your character dossier is listed below.
 
 Remain in character for the entirety of your session, unless you are told to stop or sign in as another character.

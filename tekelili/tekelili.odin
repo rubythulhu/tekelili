@@ -1,8 +1,12 @@
 package tekelili
 
+import mcp "../vendor/yith/mcp"
 import "core:fmt"
-import "core:log"
 import "core:mem"
+import "core:os"
+import "core:path/filepath"
+import "core:strings"
+
 
 USE_BACK :: #config(back, false)
 TRACK_DETAILS :: #config(track_verbose, true)
@@ -29,13 +33,32 @@ main :: proc() {
 	}
 
 	tk := make_tekelili()
-	char, ok := random_character(&tk.tk_content, "shoggoths-team")
-	prompt := render_sign_in_prompt(char)
-	defer delete(prompt)
-	fmt.print(prompt)
-	results := search_characters(&tk.tk_content, "fountain ghost mall librarian researcher", 10)
-	fmt.printfln("%#v", results)
-	fmt.print(search_characters_txt(&tk.tk_content, results))
+
+	if len(os.args) > 1 {
+		post_cmd_args := len(os.args) > 2 ? os.args[2:] : {}
+		ok: bool = true
+		switch os.args[1] {
+		case "stdio": mcp.start_stdio(&tk.mcp_server)
+		case "tools":
+			basename := filepath.base(os.args[0])
+			prefix := strings.join({basename, os.args[1]}, " ")
+			defer delete(prefix)
+			ok = mcp.cli_tool_access(&tk.mcp_server, prefix, post_cmd_args)
+		case: cli_help()
+		}
+		if !ok { os.exit(1) }
+	} else {
+		cli_help()
+	}
+
+	cli_help :: proc() {
+		basename := filepath.base(os.args[0])
+		fmt.eprintfln("Usage: %s [command]", basename)
+		fmt.eprintln("\nCommands:")
+		fmt.eprintln("\tstdio      | start mcp stdio server")
+		fmt.eprintln("\ttools      | human access for the 5 tools that this mcp gives to LLMs")
+	}
+
 	destroy_tekelili(&tk)
 }
 

@@ -1,10 +1,11 @@
 package tekelili
 
 import mcp "../vendor/yith/mcp"
+import "core:fmt"
 import lua "vendor:lua/5.4"
 
 Tekelili :: struct {
-	tk_content: Tekelili_Content,
+	tk_content: ^Tekelili_Content,
 	mcp_server: mcp.Server,
 }
 
@@ -12,10 +13,16 @@ NAME :: "Tekelili MCP"
 DESC :: "Tekelili Agent Personality/Roleplay MCP"
 VERSION :: "1.0.0"
 make_tekelili :: proc() -> (tk: Tekelili) {
+	tk.tk_content = new(Tekelili_Content)
 	tk.mcp_server = mcp.make_server(NAME, DESC, VERSION)
-	mcp.add_custom_data(&tk.mcp_server, "tk_content", &tk.tk_content)
-	load_builtin_content(&tk.tk_content)
-	index_content(&tk.tk_content)
+	srv, tkc := &tk.mcp_server, tk.tk_content
+	load_builtin_content(tkc)
+	index_content(tkc)
+	content_tools(srv)
+
+
+	mcp.add_custom_data(srv, "tk_content", tk.tk_content)
+	mcp.add_help(srv, #load("docs/tekelili_help.md"))
 	return
 }
 
@@ -39,5 +46,5 @@ start_tekelili :: proc(tk: ^Tekelili) {
 
 destroy_tekelili :: proc(tk: ^Tekelili) {
 	mcp.destroy_server(&tk.mcp_server)
-	destroy_tekelili_content(&tk.tk_content)
+	destroy_tekelili_content(tk.tk_content)
 }
