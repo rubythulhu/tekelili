@@ -1,5 +1,6 @@
 ---
 name: Jeopardy Contestants
+description: Trivia game show with one host and three contestants answering questions in character
 scenario_id: jeopardy-contestants
 pack_id: shoggoths-team
 character_count: 4

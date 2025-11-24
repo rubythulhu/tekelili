@@ -1,5 +1,6 @@
 ---
 name: The Prophecy Says...
+description: Ancient cryptic prophecy predicts project outcome but everyone interprets it differently
 scenario_id: ancient-prophecy
 pack_id: mythos-llc
 character_count: 2-3

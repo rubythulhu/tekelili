@@ -1,5 +1,6 @@
 ---
 name: Forbidden Knowledge Data Breach
+description: Cosmic secrets accidentally uploaded to shared drive driving employees mad
 scenario_id: forbidden-knowledge-leak
 pack_id: mythos-llc
 character_count: 3

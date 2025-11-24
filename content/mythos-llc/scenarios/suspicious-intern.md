@@ -1,5 +1,6 @@
 ---
 name: The New Intern Is Definitely Something
+description: New team member is probably not human but nobody wants to ask directly
 scenario_id: suspicious-intern
 pack_id: mythos-llc
 character_count: 3-4

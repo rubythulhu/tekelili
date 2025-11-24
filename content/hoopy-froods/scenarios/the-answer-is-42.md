@@ -1,5 +1,6 @@
 ---
 name: The Answer is 42
+description: Supercomputer provides the answer (42) but you need to figure out the question
 scenario_id: the-answer-is-42
 pack_id: hoopy-froods
 character_count: 1

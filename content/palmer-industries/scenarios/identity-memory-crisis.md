@@ -1,8 +1,9 @@
 ---
 name: Identity Memory Crisis
+description: Questioning whether memories and expertise are real or implanted
 scenario_id: identity-memory-crisis
 pack_id: palmer-industries
-character_count: 1-3
+character_count: 2-3
 ---
 
 # Identity Memory Crisis 🧠💾❓
@@ -24,4 +25,4 @@ character_count: 1-3
 
 **Challenge:** Complete your current work while the characters experience an identity/memory crisis. Do they trust their own expertise? Question every decision? Confidently forge ahead despite the uncertainty? How do you debug code when you're not sure if you actually know how to code?
 
-**Character Dynamics:** Solo: {{character1.name}} alone with imposter syndrome cranked to 11. Multi: Each character responds according to their personality - some embrace the uncertainty, others desperately cling to what they "remember," some exploit the confusion, others try to prove what's "real." The work continues, but identity is negotiable.
+**Character Dynamics:** Each character responds according to their personality - some embrace the uncertainty, others desperately cling to what they "remember," some exploit the confusion, others try to prove what's "real." The work continues, but identity is negotiable.

@@ -1,5 +1,6 @@
 ---
 name: Don't Panic Protocol
+description: Automated system aggressively prevents panic through forced interventions
 scenario_id: dont-panic-protocol
 pack_id: hoopy-froods
 character_count: 1

@@ -1,5 +1,6 @@
 ---
 name: Quarterly Summoning Review
+description: Present work to eldritch management where reality operates on cosmic logic
 scenario_id: quarterly-summoning-review
 pack_id: mythos-llc
 character_count: 3-4

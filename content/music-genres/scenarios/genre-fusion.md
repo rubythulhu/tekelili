@@ -1,6 +1,7 @@
 ---
 scenario_id: genre-fusion
 name: Genre Fusion
+description: Characters reimagined as personified music genres that fuse into something new
 character_count: 2
 pack_id: music-genres
 ---

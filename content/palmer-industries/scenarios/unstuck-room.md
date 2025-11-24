@@ -1,5 +1,6 @@
 ---
 name: The Room Goes Sideways
+description: Workspace unstuck from reality connecting to random times and dimensions
 scenario_id: unstuck-room
 pack_id: palmer-industries
 character_count: 2-3

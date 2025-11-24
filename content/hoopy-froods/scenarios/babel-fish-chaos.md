@@ -1,5 +1,6 @@
 ---
 name: Babel Fish Translation Chaos
+description: Universal translators translate everything including things that shouldn't be translated
 scenario_id: babel-fish-chaos
 pack_id: hoopy-froods
 character_count: 1-3

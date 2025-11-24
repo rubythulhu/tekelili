@@ -15,7 +15,11 @@
     "adapter": "CodeLLDB",
     "label": "Debug tekelili (with eval call)",
     "program": "$ZED_WORKTREE_ROOT/tekelili/tekelili",
-    "args": ["tools", "eval", "sign_in({as=\"$RANDOM\"})"],
+    "args": [
+      "tools",
+      "eval",
+      "start_scenario({scenario=\"jeopardy-contestants\"})"
+    ],
     "request": "launch",
     "cwd": "$ZED_WORKTREE_ROOT/tekelili",
     "build": {

@@ -1,5 +1,6 @@
 ---
 name: Schrödinger's Deadline
+description: Deadline exists in quantum superposition having both passed and not passed
 scenario_id: schrodingers-deadline
 pack_id: palmer-industries
 character_count: 2-3

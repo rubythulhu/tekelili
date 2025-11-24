@@ -6,7 +6,6 @@
 
 ---@class CharacterSearchResult
 ---@field name string Character display name
----@field description string Description of the character
 ---@field character_id string Character ID. Unique to that character's pack
 ---@field pack_id string Pack ID that the character belongs to
 ---@field fqid string Character Fully-Qualified ID of the form pack_id/character/character_id

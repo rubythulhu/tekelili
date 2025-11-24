@@ -1,5 +1,6 @@
 ---
 name: Corporate Dystopia Bingo
+description: Every dystopian corporate policy implemented simultaneously and contradictorily
 scenario_id: corporate-dystopia-bingo
 pack_id: palmer-industries
 character_count: 2-4

@@ -196,10 +196,11 @@ destroy_character :: proc(character: ^Character) {
 // #### SCENARIOS ####
 
 Scenario :: struct {
-	character_min: uint,
-	character_max: uint,
+	character_min: int,
+	character_max: int,
 	name:          string,
 	scenario_id:   string,
+	description:   string,
 	pack_id:       string,
 	fqid:          string,
 	long_id:       string,
@@ -210,19 +211,20 @@ _scenario_fields :: proc(item: ^Scenario, key, val: string) {
 	switch key {
 	case "markdown": item.base_prompt = strings.clone(val)
 	case "name": item.name = strings.clone(val)
+	case "description": item.description = strings.clone(val)
 	case "scenario_id": item.scenario_id = strings.clone(val)
 	case "pack_id": item.pack_id = strings.clone(val)
 	case "character_count": if strings.contains(val, "-") {
 				valparts := strings.split_n(val, "-", 2)
 				defer delete(valparts)
-				n1, ok1 := strconv.parse_uint(valparts[0])
-				n2, ok2 := strconv.parse_uint(valparts[1])
+				n1, ok1 := strconv.parse_int(valparts[0])
+				n2, ok2 := strconv.parse_int(valparts[1])
 				if ok1 && ok2 {
 					item.character_min = n1
 					item.character_max = n2
 				}
 			} else {
-				n, ok := strconv.parse_uint(val)
+				n, ok := strconv.parse_int(val)
 				if ok {
 					item.character_min = n
 					item.character_max = n
@@ -253,6 +255,7 @@ parse_scenario_from_filename :: proc(filename: string) -> (scenario: Scenario, e
 
 destroy_scenario :: proc(scenario: ^Scenario) {
 	delete(scenario.name)
+	delete(scenario.description)
 	delete(scenario.scenario_id)
 	delete(scenario.pack_id)
 	delete(scenario.fqid)

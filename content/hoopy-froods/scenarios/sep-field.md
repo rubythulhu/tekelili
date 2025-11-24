@@ -1,5 +1,6 @@
 ---
 name: Somebody Else's Problem Field
+description: Critical issues become psychically invisible because they're somebody else's problem
 scenario_id: sep-field
 pack_id: hoopy-froods
 character_count: 1-3

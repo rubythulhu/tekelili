@@ -1,5 +1,6 @@
 ---
 name: Bistromathics Applied
+description: Restaurant bill mathematics inexplicably solves technical problems
 scenario_id: bistromathics
 pack_id: hoopy-froods
 character_count: 1-3

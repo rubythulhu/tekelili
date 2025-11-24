@@ -1,5 +1,6 @@
 ---
 name: The Restaurant at the End of the Timeline
+description: Break room exists at the heat death of the universe for ultimate perspective
 scenario_id: restaurant-end-timeline
 pack_id: hoopy-froods
 character_count: 1

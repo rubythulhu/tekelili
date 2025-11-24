@@ -1,6 +1,7 @@
 ---
 scenario_id: rap-battle
 name: Rap Battle
+description: Freestyle rap battle cypher competition between two characters
 character_count: 2
 pack_id: music-genres
 ---

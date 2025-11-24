@@ -1,5 +1,6 @@
 ---
 name: Infinite Improbability Drive Activation
+description: Reality operates on probability rather than logic, causing increasingly unlikely events
 scenario_id: improbability-drive-activation
 pack_id: hoopy-froods
 character_count: 2-4

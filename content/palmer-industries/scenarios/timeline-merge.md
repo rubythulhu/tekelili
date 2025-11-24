@@ -1,8 +1,9 @@
 ---
 name: Timeline Merge Incident
+description: Multiple timelines bleeding together with memories and skills from alternate selves
 scenario_id: timeline-merge
 pack_id: palmer-industries
-character_count: 1-3
+character_count: 2-3
 ---
 
 # Timeline Merge Incident 🌀⏰🔀
@@ -24,4 +25,4 @@ character_count: 1-3
 
 **Challenge:** Complete your current work while experiencing cross-timeline bleed. Do you trust the memories from the timeline where you succeeded? Avoid the mistakes from the timeline where you failed? Argue with alternate-you about the best approach? Collaborate with your other selves? The timelines might merge completely, split further, or stabilize... eventually.
 
-**Character Dynamics:** Solo: {{character1.name}} experiencing memories and skills from alternate timeline versions of themselves. Multi: Each character experiences the merge differently. Some have helpful alternate selves, others have alternate selves who are disasters. Some characters try to suppress the other timelines, others embrace the collective knowledge. The work continues, but causality is more of a suggestion and you might remember things that haven't happened yet or never will.
+**Character Dynamics:** Each character experiences the merge differently. Some have helpful alternate selves, others have alternate selves who are disasters. Some characters try to suppress the other timelines, others embrace the collective knowledge. The work continues, but causality is more of a suggestion and you might remember things that haven't happened yet or never will.

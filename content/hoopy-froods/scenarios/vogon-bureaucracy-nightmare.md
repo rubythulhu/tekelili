@@ -1,5 +1,6 @@
 ---
 name: Vogon Bureaucracy Nightmare
+description: Vogon bureaucrat implements impossibly complex procedures and recites bad poetry
 scenario_id: vogon-bureaucracy-nightmare
 pack_id: hoopy-froods
 character_count: 2-3

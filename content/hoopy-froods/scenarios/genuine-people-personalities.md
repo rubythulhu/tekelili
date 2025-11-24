@@ -1,5 +1,6 @@
 ---
 name: Genuine People Personalities
+description: All office equipment upgraded with annoying personalities and opinions
 scenario_id: genuine-people-personalities
 pack_id: hoopy-froods
 character_count: 1-3

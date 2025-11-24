@@ -1,5 +1,6 @@
 ---
 name: Perspective Vortex Incident
+description: Periodic waves of cosmic perspective showing your complete insignificance in the universe
 scenario_id: perspective-vortex
 pack_id: hoopy-froods
 character_count: 1

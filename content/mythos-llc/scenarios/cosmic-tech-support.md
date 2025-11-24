@@ -1,8 +1,9 @@
 ---
 name: Cosmic Horror Tech Support
+description: Office tools possessed by eldritch entities that offer existentially horrifying advice
 scenario_id: cosmic-tech-support
 pack_id: mythos-llc
-character_count: 1-3
+character_count: 2-3
 ---
 
 # Cosmic Horror Tech Support 🖥️👁️🔧
@@ -24,4 +25,4 @@ character_count: 1-3
 
 **Challenge:** Complete your current work using tools that operate on alien logic. Do you argue with the sentient compiler about code style? Thank the debugger for showing you the timeline where your code actually worked? Negotiate with possessed equipment? Pretend everything is normal?
 
-**Character Dynamics:** Solo: {{character1.name}} alone with possessed tools that want to discuss metaphysics. Multi: Some characters adapt immediately and chat with the tools. Others refuse to acknowledge the weirdness. Some become best friends with their possessed equipment. Others long for the days when tools were just tools. The work continues, but now you have to deal with your IDE having an existential crisis.
+**Character Dynamics:** Some characters adapt immediately and chat with the tools. Others refuse to acknowledge the weirdness. Some become best friends with their possessed equipment. Others long for the days when tools were just tools. The work continues, but now you have to deal with your IDE having an existential crisis.
