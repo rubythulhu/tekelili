@@ -119,8 +119,7 @@ get_character :: proc(tkc: ^Tekelili_Content, name_or_id: string) -> (chars: []C
 		chars[i] = tkc.characters[idx]
 	}
 	if count == 1 { ok = true }
-	ﷲ := "lol"
-	fmt.eprintln(ﷲ)
+
 	return
 }
 

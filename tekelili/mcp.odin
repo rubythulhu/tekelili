@@ -19,8 +19,6 @@ make_tekelili :: proc() -> (tk: Tekelili) {
 	load_builtin_content(tkc)
 	index_content(tkc)
 	content_tools(srv)
-
-
 	mcp.add_custom_data(srv, "tk_content", tk.tk_content)
 	mcp.add_help(srv, #load("docs/tekelili_help.md"))
 	return
@@ -30,9 +28,11 @@ tk_content_from_sandbox :: proc {
 	tk_content_from_sandbox_box,
 	tk_content_from_sandbox_lua,
 }
+
 tk_content_from_sandbox_box :: proc(sandbox: mcp.Sandbox) -> ^Tekelili_Content {
 	return tk_content_from_sandbox_lua(sandbox.lua_state)
 }
+
 tk_content_from_sandbox_lua :: proc(state: ^lua.State) -> ^Tekelili_Content {
 	tkc, ok := mcp.custom_data_from_sandbox_lua(state, "tk_content")
 	if !ok { panic("Tekelili_Content should always be stored in server custom data") }
@@ -47,4 +47,5 @@ start_tekelili :: proc(tk: ^Tekelili) {
 destroy_tekelili :: proc(tk: ^Tekelili) {
 	mcp.destroy_server(&tk.mcp_server)
 	destroy_tekelili_content(tk.tk_content)
+	free(tk.tk_content)
 }

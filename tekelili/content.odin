@@ -52,6 +52,11 @@ destroy_tekelili_content :: proc(tkc: ^Tekelili_Content) {
 	delete(tkc.index.pack_characters)
 	for k, v in tkc.index.pack_scenarios { delete(k); delete(v) }
 	delete(tkc.index.pack_scenarios)
+
+	srch.destroy(&tkc.search.characters)
+	srch.destroy(&tkc.search.scenarios)
+	srch.destroy(&tkc.search.packs)
+	srch.destroy(&tkc.search.combined)
 }
 
 Content_Parse_State :: enum {
