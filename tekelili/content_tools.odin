@@ -13,7 +13,7 @@ content_tools :: proc(srv: ^mcp.Server) {
 	SIGN_IN_DESC :: "Choose or be assigned an agent persona to start working"
 
 	CHAR_SEARCH :: "character_search"
-	CHAR_SEARCH_DESC :: "Find a character using a generic tf-idf search"
+	CHAR_SEARCH_DESC :: "Find a character using a tf-idf search backend"
 
 	CHARS_IN_PACK :: "characters_in_pack"
 	CHARS_IN_PACK_DESC :: "List all characters in a content pack"
@@ -24,18 +24,23 @@ content_tools :: proc(srv: ^mcp.Server) {
 	DESCRIBE_PACK :: "describe_pack"
 	DESCRIBE_PACK_DESC :: "show full information for pack, optionally also all characters in pack."
 
+	PACK_SEARCH :: "pack_search"
+	PACK_SEARCH_DESC :: "Search packs using a tf-idf search backend"
+
 	mcp.add_documentation(srv, SIGN_IN, SIGN_IN_DESC, #load("docs/sign_in.lua"))
 	mcp.add_documentation(srv, CHAR_SEARCH, CHAR_SEARCH_DESC, #load("docs/char_search.lua"))
 	mcp.add_documentation(srv, CHARS_IN_PACK, CHARS_IN_PACK_DESC, #load("docs/chars_in_pack.lua"))
 	mcp.add_documentation(srv, LIST_PACKS, LIST_PACKS_DESC, #load("docs/list_packs.lua"))
 	mcp.add_documentation(srv, DESCRIBE_PACK, DESCRIBE_PACK_DESC, #load("docs/describe_pack.lua"))
+	mcp.add_documentation(srv, PACK_SEARCH, PACK_SEARCH_DESC, #load("docs/pack_search.lua"))
 
 	mcp.setup(srv, proc(sb: mcp.Sandbox_Init) {
 		mcp.add_function(sb, Char_Sign_In, None, SIGN_IN, tool_sign_in)
-		mcp.add_function(sb, Char_Search, []Char_Search_Result, CHAR_SEARCH, tool_character_search)
+		mcp.add_function(sb, Any_Search, []Char_Search_Result, CHAR_SEARCH, tool_character_search)
 		mcp.add_function(sb, Chars_In_Pack, []Char_Info, CHARS_IN_PACK, tool_chars_in_pack)
 		mcp.add_function(sb, Noprint_Only, []Pack_Info, LIST_PACKS, tool_list_packs)
 		mcp.add_function(sb, Describe_Pack, None, DESCRIBE_PACK, tool_describe_pack)
+		mcp.add_function(sb, Any_Search, []Pack_Search_Result, PACK_SEARCH, tool_pack_search)
 	})
 }
 
@@ -66,7 +71,7 @@ tool_sign_in :: proc(params: Char_Sign_In, sandbox: mcp.Sandbox) -> (results: No
 	return
 }
 
-tool_character_search :: proc(params: Char_Search, sandbox: mcp.Sandbox) -> (results: []Char_Search_Result) {
+tool_character_search :: proc(params: Any_Search, sandbox: mcp.Sandbox) -> (results: []Char_Search_Result) {
 	tkc := tk_content_from_sandbox(sandbox)
 	if params.query == "" { sandbox->error("Missing query string"); return }
 	count := math.clamp(params.count == 0 ? 4 : params.count, 1, 10)
@@ -136,6 +141,19 @@ tool_describe_pack :: proc(params: Describe_Pack, sandbox: mcp.Sandbox) -> (resu
 	return
 }
 
+tool_pack_search :: proc(params: Any_Search, sandbox: mcp.Sandbox) -> (results: []Pack_Search_Result) {
+	tkc := tk_content_from_sandbox(sandbox)
+	if params.query == "" { sandbox->error("Missing query string"); return }
+	count := math.clamp(params.count == 0 ? 4 : params.count, 1, 10)
+	res := search_packs(tkc, params.query, count)
+	if params.noprint {
+		results = slice.mapper(res, to_pack_search_result)
+	} else {
+		sandbox->print(search_packs_txt(tkc, res))
+	}
+	return
+}
+
 @(private = "file")
 Describe_Pack :: struct {
 	pack:       string,
@@ -150,6 +168,11 @@ Noprint_Only :: struct {
 @(private = "file")
 Pack_Info :: struct {
 	pack_id, name, description: string,
+}
+@(private = "file")
+Pack_Search_Result :: struct {
+	pack_id, name, description: string,
+	score:                      f32,
 }
 
 @(private = "file")
@@ -173,7 +196,7 @@ Char_Sign_In :: struct {
 }
 
 @(private = "file")
-Char_Search :: struct {
+Any_Search :: struct {
 	query:   string,
 	count:   int,
 	noprint: bool,
@@ -214,13 +237,34 @@ to_char_search_result :: proc(r: srch.Search_Result) -> Char_Search_Result {
 }
 
 @(private = "file")
+to_pack_search_result :: proc(r: srch.Search_Result) -> Pack_Search_Result {
+	pack := (^Pack)(r.meta)
+	return Pack_Search_Result{name = pack.name, pack_id = pack.pack_id, description = pack.description, score = r.score}
+}
+
+@(private = "file")
 to_char_info :: proc(ch: Character) -> Char_Info {
 	return Char_Info{name = ch.name, character_id = ch.character_id, pack_id = ch.pack_id, fqid = ch.fqid}
 }
 
 @(private = "file")
 to_pack_info :: proc(pack: Pack) -> Pack_Info {
-	return Pack_Info{name = pack.name, pack_id = pack.pack_id}
+	return Pack_Info{name = pack.name, pack_id = pack.pack_id, description = pack.description}
+}
+@(private = "file")
+search_packs_txt :: proc(tkc: ^Tekelili_Content, search_results: []srch.Search_Result) -> string {
+	out := strings.builder_make()
+	for r in search_results {
+		ch := (^Pack)(r.meta)
+		if r.score < 0.0001 { break }
+		fmt.sbprintfln(&out, "- score:%.3f %s : %s : %s", r.score, r.name, ch.name, ch.description)
+	}
+	return strings.clone(strings.to_string(out))
+}
+
+@(private = "file")
+search_packs :: proc(tkc: ^Tekelili_Content, query: string, results := 10) -> []srch.Search_Result {
+	return srch.search(&tkc.search.packs, query, results)
 }
 
 @(private = "file")
@@ -245,8 +289,8 @@ render_sign_in_prompt :: proc(character: Character) -> (prompt: string) {
 }
 
 @(private = "file")
-get_character :: proc(tkc: ^Tekelili_Content, name_or_id: string) -> (chars: []Character, ok: bool) {
-	indices, found := tkc.index.characters[name_or_id]
+get_character :: proc(tkc: ^Tekelili_Content, any_id: string) -> (chars: []Character, ok: bool) {
+	indices, found := tkc.index.characters[any_id]
 	count := len(indices)
 	chars = make([]Character, count)
 	for idx, i in indices {
