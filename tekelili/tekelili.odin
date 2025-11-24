@@ -1,6 +1,6 @@
 package tekelili
 
-import mcp "../vendor/yith/mcp"
+import "../vendor/yith/mcp"
 import "core:fmt"
 import "core:mem"
 import "core:os"

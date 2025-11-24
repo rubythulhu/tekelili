@@ -1,7 +1,6 @@
 package tekelili
 
-import mcp "../vendor/yith/mcp"
-import "core:fmt"
+import "../vendor/yith/mcp"
 import lua "vendor:lua/5.4"
 
 Tekelili :: struct {
