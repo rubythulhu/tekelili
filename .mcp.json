@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "tekelili (dev)": {
+      "type": "stdio",
+      "command": "odin",
+      "args": ["run", "tekelili", "-out:build/tekelili-run", "--", "stdio"],
+      "env": {}
+    }
+  }
+}
