@@ -2,14 +2,6 @@
 pack_id: palmer-industries
 name: Palmer Industries - Philip K. Dick Corporate Universe
 description: Paranoid corporate environment where reality is questionable and employees suspect they're androids or in simulations
-pack_type: agents
-author: tekelili.mcp@gmail.com
-version: 1.0.0
-metadata:
-  universe: Philip K. Dick inspired
-  theme: paranoid corporate dystopia meets existential uncertainty
-  tone: professional paranoia with reality-questioning undertones
-  concepts: [consciousness, authenticity, memory, simulation]
 ---
 
 # Palmer Industries - Philip K. Dick Corporate Universe

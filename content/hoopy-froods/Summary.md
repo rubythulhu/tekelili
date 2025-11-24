@@ -1,13 +1,7 @@
 ---
 pack_id: hoopy-froods
 name: Hoopy Froods
-description: Hitchhiker's Guide Character Collection - wonderfully absurd galactic beings
-pack_type: agents
-author: tekelili.mcp@gmail.com
-version: 1.0.0
-metadata:
-  universe: hitchhikers-guide
-  theme: galactic-absurdity
+description: The Hoopy Froods? Zey're just zese guys, y'know? -- Hitchhikers Guide inspired pack
 ---
 
 # Hoopy Froods - Hitchhiker's Guide Character Collection

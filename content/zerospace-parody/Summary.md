@@ -2,14 +2,6 @@
 pack_id: zerospace-parody
 name: Zerospace Parody - Gaming Culture Character Collection
 description: Gaming and internet culture archetypes turned into productive development team members
-pack_type: agents
-author: tekelili.mcp@gmail.com
-version: 1.0.0
-metadata:
-  culture: gaming and internet communities
-  theme: gaming culture meets professional development
-  tone: enthusiastic internet energy with genuine technical competence
-  specialties: [speedrunning, completionist, e-girl, theater-kid, rules-lawyer, arcade-purist]
 ---
 
 # Zerospace Parody - Gaming Culture Character Collection

@@ -268,11 +268,13 @@ Pack :: struct {
 	name:        string,
 	pack_id:     string,
 	description: string,
+	full_info:   string,
 }
 
 _pack_fields :: proc(pack: ^Pack, key, val: string) {
 	switch key {
-	case "markdown": pack.description = strings.clone(val)
+	case "markdown": pack.full_info = strings.clone(val)
+	case "description": pack.description = strings.clone(val)
 	case "pack_id": pack.pack_id = strings.clone(val)
 	case "name": pack.name = strings.clone(val)
 	}
@@ -298,6 +300,7 @@ destroy_pack :: proc(pack: ^Pack) {
 	delete(pack.name)
 	delete(pack.pack_id)
 	delete(pack.description)
+	delete(pack.full_info)
 }
 
 @(private = "file")

@@ -1,16 +1,10 @@
 ---
 pack_id: shoggoths-team
-name: Shoggoths Team
-description: Ruby's beloved original characters that inspired the entire Tekelili platform
-pack_type: agents
-author: baby-shoggoth
-version: 1.0.0
-metadata:
-  inspiration: cosmic-horror-meets-tech
-  tone: whimsical
+name: baby shoggoth's Team
+description: baby shoggoth's original characters that inspired the Tekelili MCP
 ---
 
-# Shoggoths Team - Ruby's Original Character Collection
+# Shoggoth's Team - Ruby's Original Character Collection
 
 Ruby's beloved original characters that inspired the entire Tekelili platform. A delightfully chaotic mix of cosmic entities, mystical beings, and quirky personalities who found their way into the digital realm to help with coding challenges.
 

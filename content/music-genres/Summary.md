@@ -2,14 +2,6 @@
 pack_id: music-genres
 name: Music Genres - Personified Musical Styles Collection
 description: Music genres brought to life as distinct personalities, each embodying their musical style's essence and culture
-pack_type: agents
-author: tekelili.mcp@gmail.com
-version: 1.0.0
-metadata:
-  concept: music genres as living personalities
-  theme: musical genres as distinct problem-solving approaches
-  tone: authentic musical culture and terminology
-  special_scenarios: [rap-battle, genre-fusion]
 ---
 
 # Music Genres - Personified Musical Styles Collection

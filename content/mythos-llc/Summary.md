@@ -2,14 +2,6 @@
 pack_id: mythos-llc
 name: Mythos LLC - Cosmic Horror Consulting Firm
 description: Professional cosmic horror consulting firm where ancient entities and otherworldly beings embrace modern workplace culture
-pack_type: agents
-author: tekelili.mcp@gmail.com
-version: 1.0.0
-metadata:
-  universe: Lovecraftian cosmic horror
-  theme: cosmic horror meets corporate culture
-  tone: professional absurdity with eldritch undertones
-  specialty: otherworldly entities in office environments
 ---
 
 # Mythos LLC - Cosmic Horror Consulting Firm
