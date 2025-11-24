@@ -321,35 +321,35 @@ index_content :: proc(tkc: ^Tekelili_Content) {
 
 	for &p, i in tkc.packs {
 		add_to_index(&tkc.index.packs, p.pack_id, i)
-		ac: Any_Content = p
+		// ac: Any_Content = p
 		srch.add_document(&tkc.search.packs, i, p.pack_id, p.description, rawptr(&p))
-		srch.add_document(&tkc.search.combined, i, p.pack_id, p.description, rawptr(&ac))
+		// srch.add_document(&tkc.search.combined, i, p.pack_id, p.description, rawptr(&ac))
 	}
 
 	for &c, i in tkc.characters {
-		ac: Any_Content = c
+		// ac: Any_Content = c
 		add_to_index(&tkc.index.characters, c.character_id, i)
 		add_to_index(&tkc.index.characters, c.fqid, i)
 		add_to_index(&tkc.index.characters, c.long_id, i)
 		add_to_index(&tkc.index.pack_characters, c.pack_id, i)
 		srch.add_document(&tkc.search.characters, i, c.long_id, c.base_prompt, rawptr(&c))
-		srch.add_document(&tkc.search.combined, i, c.fqid, c.base_prompt, rawptr(&ac))
+		// srch.add_document(&tkc.search.combined, i, c.fqid, c.base_prompt, rawptr(&ac))
 	}
 
 	for &s, i in tkc.scenarios {
-		ac: Any_Content = s
+		// ac: Any_Content = s
 		add_to_index(&tkc.index.scenarios, s.scenario_id, i)
 		add_to_index(&tkc.index.scenarios, s.fqid, i)
 		add_to_index(&tkc.index.scenarios, s.long_id, i)
 		add_to_index(&tkc.index.pack_scenarios, s.pack_id, i)
 		srch.add_document(&tkc.search.scenarios, i, s.long_id, s.base_prompt, rawptr(&s))
-		srch.add_document(&tkc.search.combined, i, s.fqid, s.base_prompt, rawptr(&ac))
+		// srch.add_document(&tkc.search.combined, i, s.fqid, s.base_prompt, rawptr(&ac))
 	}
 
 	srch.build_index(&tkc.search.packs)
 	srch.build_index(&tkc.search.characters)
 	srch.build_index(&tkc.search.scenarios)
-	srch.build_index(&tkc.search.combined)
+	// srch.build_index(&tkc.search.combined)
 
 	// fmt.eprintfln(
 	// 	"Characters: %d docs, %d words",
