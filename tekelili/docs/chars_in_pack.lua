@@ -15,15 +15,15 @@
 ---a different way, pass `noprint = true` to params, and use the results.
 ---@param params CharactersInPackParams
 ---@return CharactersInPackResult[]
-function list_chars_in_pack(params) end
+function characters_in_pack(params) end
 
 -- Examples:
 
 -- using print mode instead of results mode
-list_chars_in_pack({ pack = "shoggoths-team" })
+characters_in_pack({ pack = "shoggoths-team" })
 
 -- using results mode
-local results = list_chars_in_pack({ pack = "shoggoths-team", noprint = true })
+local results = characters_in_pack({ pack = "shoggoths-team", noprint = true })
 for index, result in ipairs(results) do
   print(index, result.fqid, result.name, result.description)
 end

@@ -12,52 +12,61 @@ import "core:text/regex"
 
 content_tools :: proc(srv: ^mcp.Server) {
 	SIGN_IN :: "sign_in"
+	SIGN_IN_SIG :: `sign_in({as="char-id or $RANDOM", in_pack="pack"})`
 	SIGN_IN_DESC :: "Choose or be assigned an agent persona to start working"
 
-	START_SCENARIO :: "start_scenario"
-	START_SCENARIO_DESC :: "Play a scenario"
+	START :: "start_scenario"
+	START_SIG :: `start_scenario({scenario="scenario-id or $RANDOM", characters={"c1", "c2", "c3", ...}})`
+	START_DESC :: "Play a scenario. choose up to 6 characters if you don't supply enough the rest will be chosen randomly, if you supply too many later ones will be used"
 
-	CHAR_SEARCH :: "character_search"
-	CHAR_SEARCH_DESC :: "Find a character using a tf-idf search backend"
+	CH_SEARCH :: "character_search"
+	CH_SEARCH_SIG :: `character_search({query="name", count=3, noprint=false})`
+	CH_SEARCH_DESC :: "Find a character using a tf-idf search backend. Prints by default. Use noprint to process structured results."
 
-	SCENARIO_SEARCH :: "scenario_search"
-	SCENARIO_SEARCH_DESC :: "Find a character using a tf-idf search backend"
+	SC_SEARCH :: "scenario_search"
+	SC_SEARCH_SIG :: `scenario_search({query="name", count=3, noprint=false})`
+	SC_SEARCH_DESC :: "Find a character using a tf-idf search backend. Prints by default. Use noprint to process structured results."
 
-	PACK_SEARCH :: "pack_search"
-	PACK_SEARCH_DESC :: "Search packs using a tf-idf search backend"
+	P_SEARCH :: "pack_search"
+	P_SEARCH_SIG :: `pack_search({query="name", count=3, noprint=false})`
+	P_SEARCH_DESC :: "Search packs using a tf-idf search backend. Prints by default. Use noprint to process structured results."
 
-	CHARS_IN_PACK :: "characters_in_pack"
-	CHARS_IN_PACK_DESC :: "List all characters in a content pack"
+	CH_I_P :: "characters_in_pack"
+	CH_I_P_SIG :: `characters_in_pack({pack="pack-id", noprint=false})`
+	CH_I_P_DESC :: "List all characters in a content pack. Prints by default. Use noprint to process structured results."
 
-	SCENARIOS_IN_PACK :: "scenarios_in_pack"
-	SCENARIOS_IN_PACK_DESC :: "List all scenarios in a content pack"
+	SC_I_P :: "scenarios_in_pack"
+	SC_I_P_SIG :: `scenarios_in_pack({pack="pack-id", noprint=false})`
+	SC_I_P_DESC :: "List all scenarios in a content pack. Prints by default. Use noprint to process structured results."
 
-	LIST_PACKS :: "list_packs"
-	LIST_PACKS_DESC :: "list all packs available currently"
+	LIST_P :: "list_packs"
+	LIST_P_SIG :: "list_packs({noprint=false})"
+	LIST_P_DESC :: "list all packs available currently"
 
-	DESCRIBE_PACK :: "describe_pack"
-	DESCRIBE_PACK_DESC :: "show full information for pack, optionally also all characters in pack."
+	DESC_P :: "describe_pack"
+	DESC_P_SIG :: `describe_pack({pack="pack-id", characters=true, scenarios=true})`
+	DESC_P_DESC :: "show full information for pack, optionally also all characters in pack."
 
-	mcp.add_documentation(srv, SIGN_IN, SIGN_IN_DESC, #load("docs/sign_in.lua"))
-	mcp.add_documentation(srv, START_SCENARIO, START_SCENARIO_DESC, #load("docs/start_scenario.lua"))
-	mcp.add_documentation(srv, CHAR_SEARCH, CHAR_SEARCH_DESC, #load("docs/char_search.lua"))
-	mcp.add_documentation(srv, SCENARIO_SEARCH, SCENARIO_SEARCH_DESC, #load("docs/scenario_search.lua"))
-	mcp.add_documentation(srv, PACK_SEARCH, PACK_SEARCH_DESC, #load("docs/pack_search.lua"))
-	mcp.add_documentation(srv, CHARS_IN_PACK, CHARS_IN_PACK_DESC, #load("docs/chars_in_pack.lua"))
-	mcp.add_documentation(srv, SCENARIOS_IN_PACK, SCENARIOS_IN_PACK_DESC, #load("docs/scenarios_in_pack.lua"))
-	mcp.add_documentation(srv, LIST_PACKS, LIST_PACKS_DESC, #load("docs/list_packs.lua"))
-	mcp.add_documentation(srv, DESCRIBE_PACK, DESCRIBE_PACK_DESC, #load("docs/describe_pack.lua"))
+	mcp.add_documentation(srv, SIGN_IN, SIGN_IN_SIG, SIGN_IN_DESC, #load("docs/sign_in.lua"))
+	mcp.add_documentation(srv, START, START_SIG, START_DESC, #load("docs/start_scenario.lua"))
+	mcp.add_documentation(srv, CH_SEARCH, CH_SEARCH_SIG, CH_SEARCH_DESC, #load("docs/char_search.lua"))
+	mcp.add_documentation(srv, SC_SEARCH, SC_SEARCH_SIG, SC_SEARCH_DESC, #load("docs/scenario_search.lua"))
+	mcp.add_documentation(srv, P_SEARCH, P_SEARCH_SIG, P_SEARCH_DESC, #load("docs/pack_search.lua"))
+	mcp.add_documentation(srv, CH_I_P, CH_I_P_SIG, CH_I_P_DESC, #load("docs/chars_in_pack.lua"))
+	mcp.add_documentation(srv, SC_I_P, SC_I_P_SIG, SC_I_P_DESC, #load("docs/scenarios_in_pack.lua"))
+	mcp.add_documentation(srv, LIST_P, LIST_P_SIG, LIST_P_DESC, #load("docs/list_packs.lua"))
+	mcp.add_documentation(srv, DESC_P, DESC_P_SIG, DESC_P_DESC, #load("docs/describe_pack.lua"))
 
 	mcp.setup(srv, proc(sb: mcp.Sandbox_Init) {
 		mcp.add_function(sb, Char_Sign_In, None, SIGN_IN, tool_sign_in)
-		mcp.add_function(sb, Start_Scenario, None, START_SCENARIO, tool_start_scenario)
-		mcp.add_function(sb, Any_Search, []Char_Search_Result, CHAR_SEARCH, tool_character_search)
-		mcp.add_function(sb, Any_Search, []Scenario_Search_Result, SCENARIO_SEARCH, tool_scenario_search)
-		mcp.add_function(sb, Any_Search, []Pack_Search_Result, PACK_SEARCH, tool_pack_search)
-		mcp.add_function(sb, Chars_In_Pack, []Char_Info, CHARS_IN_PACK, tool_chars_in_pack)
-		mcp.add_function(sb, Scenarios_In_Pack, []Scenario_Info, SCENARIOS_IN_PACK, tool_scenarios_in_pack)
-		mcp.add_function(sb, Noprint_Only, []Pack_Info, LIST_PACKS, tool_list_packs)
-		mcp.add_function(sb, Describe_Pack, None, DESCRIBE_PACK, tool_describe_pack)
+		mcp.add_function(sb, Start_Scenario, None, START, tool_start_scenario)
+		mcp.add_function(sb, Any_Search, []Char_Search_Result, CH_SEARCH, tool_character_search)
+		mcp.add_function(sb, Any_Search, []Scenario_Search_Result, SC_SEARCH, tool_scenario_search)
+		mcp.add_function(sb, Any_Search, []Pack_Search_Result, P_SEARCH, tool_pack_search)
+		mcp.add_function(sb, Chars_In_Pack, []Char_Info, CH_I_P, tool_chars_in_pack)
+		mcp.add_function(sb, Scenarios_In_Pack, []Scenario_Info, SC_I_P, tool_scenarios_in_pack)
+		mcp.add_function(sb, Noprint_Only, []Pack_Info, LIST_P, tool_list_packs)
+		mcp.add_function(sb, Describe_Pack, None, DESC_P, tool_describe_pack)
 	})
 }
 
@@ -198,7 +207,7 @@ tool_chars_in_pack :: proc(params: Chars_In_Pack, sandbox: mcp.Sandbox) -> (resu
 
 tool_scenarios_in_pack :: proc(params: Scenarios_In_Pack, sandbox: mcp.Sandbox) -> (results: []Scenario_Info) {
 	tkc := tk_content_from_sandbox(sandbox)
-	indices := tkc.index.pack_characters[params.pack]
+	indices := tkc.index.pack_scenarios[params.pack]
 	if params.noprint {
 		results = make([]Scenario_Info, len(indices))
 		for idx, i in indices {
@@ -206,8 +215,16 @@ tool_scenarios_in_pack :: proc(params: Scenarios_In_Pack, sandbox: mcp.Sandbox) 
 		}
 	} else {
 		for idx, i in indices {
-			ch := tkc.characters[idx]
-			sandbox->printf("- %s : %s\n\t%s\n", ch.character_id, ch.name, ch.description)
+			sc := tkc.scenarios[idx]
+			max := sc.character_max
+			min := sc.character_min
+			charcount: string
+			if max == min {
+				charcount = fmt.aprintf("Character Count: %i", max)
+			} else {
+				charcount = fmt.aprintf("Character Count: %i-%i", min, max)
+			}
+			sandbox->printf("- %s : %s (%s)\n\t%s\n", sc.scenario_id, sc.name, charcount, sc.description)
 		}
 	}
 	return
