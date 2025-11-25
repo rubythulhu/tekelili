@@ -16,7 +16,7 @@ content_tools :: proc(srv: ^mcp.Server) {
 	SIGN_IN_DESC :: "Choose or be assigned an agent persona to start working"
 
 	START :: "start_scenario"
-	START_SIG :: `start_scenario({scenario="scenario-id or $RANDOM", characters={"c1", "c2", "c3", ...}})`
+	START_SIG :: `start_scenario({scenario="scenario-id or $RANDOM", character_ids={"c1", "c2", "c3", ...}})`
 	START_DESC :: "Play a scenario. choose up to 6 characters if you don't supply enough the rest will be chosen randomly, if you supply too many later ones will be used"
 
 	CH_SEARCH :: "character_search"
