@@ -58,15 +58,15 @@ content_tools :: proc(srv: ^mcp.Server) {
 	mcp.add_documentation(srv, DESC_P, DESC_P_SIG, DESC_P_DESC, #load("docs/describe_pack.lua"))
 
 	mcp.setup(srv, proc(sb: mcp.Sandbox_Init) {
-		mcp.add_function(sb, Char_Sign_In, None, SIGN_IN, tool_sign_in)
-		mcp.add_function(sb, Start_Scenario, None, START, tool_start_scenario)
-		mcp.add_function(sb, Any_Search, []Char_Search_Result, CH_SEARCH, tool_character_search)
-		mcp.add_function(sb, Any_Search, []Scenario_Search_Result, SC_SEARCH, tool_scenario_search)
-		mcp.add_function(sb, Any_Search, []Pack_Search_Result, P_SEARCH, tool_pack_search)
-		mcp.add_function(sb, Chars_In_Pack, []Char_Info, CH_I_P, tool_chars_in_pack)
-		mcp.add_function(sb, Scenarios_In_Pack, []Scenario_Info, SC_I_P, tool_scenarios_in_pack)
-		mcp.add_function(sb, Noprint_Only, []Pack_Info, LIST_P, tool_list_packs)
-		mcp.add_function(sb, Describe_Pack, None, DESC_P, tool_describe_pack)
+		mcp.add_function(sb, SIGN_IN, tool_sign_in)
+		mcp.add_function(sb, START, tool_start_scenario)
+		mcp.add_function(sb, CH_SEARCH, tool_character_search)
+		mcp.add_function(sb, SC_SEARCH, tool_scenario_search)
+		mcp.add_function(sb, P_SEARCH, tool_pack_search)
+		mcp.add_function(sb, CH_I_P, tool_chars_in_pack)
+		mcp.add_function(sb, SC_I_P, tool_scenarios_in_pack)
+		mcp.add_function(sb, LIST_P, tool_list_packs)
+		mcp.add_function(sb, DESC_P, tool_describe_pack)
 	})
 }
 
