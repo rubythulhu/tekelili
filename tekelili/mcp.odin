@@ -23,17 +23,8 @@ make_tekelili :: proc() -> (tk: Tekelili) {
 	return
 }
 
-tk_content_from_sandbox :: proc {
-	tk_content_from_sandbox_box,
-	tk_content_from_sandbox_lua,
-}
-
-tk_content_from_sandbox_box :: proc(sandbox: mcp.Sandbox) -> ^Tekelili_Content {
-	return tk_content_from_sandbox_lua(sandbox.lua_state)
-}
-
-tk_content_from_sandbox_lua :: proc(state: ^lua.State) -> ^Tekelili_Content {
-	tkc, ok := mcp.custom_data_from_sandbox_lua(state, "tk_content")
+get_tkcontent :: proc(state: ^lua.State) -> ^Tekelili_Content {
+	tkc, ok := mcp.get_custom_data(state, "tk_content")
 	if !ok { panic("Tekelili_Content should always be stored in server custom data") }
 	return cast(^Tekelili_Content)tkc
 }
