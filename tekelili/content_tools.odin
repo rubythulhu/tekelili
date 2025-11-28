@@ -76,24 +76,24 @@ tool_sign_in :: proc(params: Char_Sign_In, state: ^lua.State) -> (results: None)
 	if params.as == "$RANDOM" || params.as == "" {
 		character, ok := random_character(tkc, params.in_pack)
 		prompt := render_sign_in_prompt(character)
-		mcp.print(state, prompt)
+		mcp.lua_println(state, prompt)
 		return
 	} else {
 		characters, ok := get_character(tkc, params.as)
 		if ok {
 			prompt := render_sign_in_prompt(characters[0])
-			mcp.print(state, prompt)
+			mcp.lua_println(state, prompt)
 			return
 		}
 		if len(characters) > 1 {
-			mcp.errorf(state, "Matched multiple characters! Sign In again as one of the following:\n\n")
+			mcp.lua_eprintfln(state, "Matched multiple characters! Sign In again as one of the following:\n\n")
 			for c in characters {
-				mcp.errorf(state, " - %s : %s", c.long_id, c.description)
+				mcp.lua_eprintfln(state, " - %s : %s", c.long_id, c.description)
 			}
 			return
 		}
 
-		mcp.errorf(state, "No character named %s was found.", params.as)
+		mcp.lua_eprintfln(state, "No character named %s was found.", params.as)
 	}
 	return
 }
@@ -105,7 +105,7 @@ tool_start_scenario :: proc(params: Start_Scenario, state: ^lua.State) -> (resul
 
 	if params.scenario == "$RANDOM" || params.scenario == "" {
 		scn, ok := random_scenario(tkc)
-		if !ok { mcp.errorf(state, "couldnt load a random scenario. pick one instead"); return }
+		if !ok { mcp.lua_eprintfln(state, "couldnt load a random scenario. pick one instead"); return }
 		scenario = scn
 	} else {
 		scns, ok := get_scenario(tkc, params.scenario)
@@ -113,13 +113,13 @@ tool_start_scenario :: proc(params: Start_Scenario, state: ^lua.State) -> (resul
 			scenario = scns[0]
 		} else {
 			if len(scns) > 1 {
-				mcp.errorf(state, "Matched multiple scenarios! Try again as one of the following:\n\n")
-				for s in scns { mcp.errorf(state, " - %s : %s", s.fqid, s.description) }
+				mcp.lua_eprintfln(state, "Matched multiple scenarios! Try again as one of the following:\n\n")
+				for s in scns { mcp.lua_eprintfln(state, " - %s : %s", s.fqid, s.description) }
 				return
 			}
 
-			mcp.errorf(state, "No scenario named %s was found.", params.scenario)
-			for s in tkc.scenarios { mcp.print(state, s.scenario_id) }
+			mcp.lua_eprintfln(state, "No scenario named %s was found.", params.scenario)
+			for s in tkc.scenarios { mcp.lua_print(state, s.scenario_id) }
 			return
 		}
 	}
@@ -137,13 +137,13 @@ tool_start_scenario :: proc(params: Start_Scenario, state: ^lua.State) -> (resul
 			ch := rand.choice(characters)
 			append(&dynchars, ch)
 		} else {
-			mcp.printf(state, "could not find a character with id %s. a random character will be chosen instead", cid)
+			mcp.lua_println(state, "could not find a character with id %s. a random character will be chosen instead", cid)
 		}
 	}
 
 	for len(dynchars) < the_cast.cast_count {
 		ch, ok := random_character(tkc)
-		if !ok { mcp.error(state, "couldnt get a random char. this should not happen."); return }
+		if !ok { mcp.lua_eprintln(state, "couldnt get a random char. this should not happen."); return }
 		append(&dynchars, ch)
 	}
 
@@ -157,34 +157,34 @@ tool_start_scenario :: proc(params: Start_Scenario, state: ^lua.State) -> (resul
 	if l > 5 { the_cast.character6 = dynchars[5] }
 
 	output, ok := render_scenario(scenario, the_cast)
-	if !ok { mcp.errorf(state, "couldn't render scenario :("); return }
-	mcp.print(state, output)
+	if !ok { mcp.lua_eprintln(state, "couldn't render scenario :("); return }
+	mcp.lua_print(state, output)
 
 	return
 }
 
 tool_character_search :: proc(params: Any_Search, state: ^lua.State) -> (results: []Char_Search_Result) {
 	tkc := get_tkcontent(state)
-	if params.query == "" { mcp.error(state, "Missing query string"); return }
+	if params.query == "" { mcp.lua_eprintln(state, "Missing query string"); return }
 	count := math.clamp(params.count == 0 ? 4 : params.count, 1, 10)
 	res := search_characters(tkc, params.query, count)
 	if params.noprint {
 		results = slice.mapper(res, to_char_search_result)
 	} else {
-		mcp.print(state, search_characters_txt(tkc, res))
+		mcp.lua_println(state, search_characters_txt(tkc, res))
 	}
 	return
 }
 
 tool_scenario_search :: proc(params: Any_Search, state: ^lua.State) -> (results: []Scenario_Search_Result) {
 	tkc := get_tkcontent(state)
-	if params.query == "" { mcp.error(state, "Missing query string"); return }
+	if params.query == "" { mcp.lua_eprintln(state, "Missing query string"); return }
 	count := math.clamp(params.count == 0 ? 4 : params.count, 1, 10)
 	res := search_scenarios(tkc, params.query, count)
 	if params.noprint {
 		results = slice.mapper(res, to_scenario_search_result)
 	} else {
-		mcp.print(state, search_scenarios_txt(tkc, res))
+		mcp.lua_println(state, search_scenarios_txt(tkc, res))
 	}
 	return
 }
@@ -200,7 +200,7 @@ tool_chars_in_pack :: proc(params: Chars_In_Pack, state: ^lua.State) -> (results
 	} else {
 		for idx, i in indices {
 			ch := tkc.characters[idx]
-			mcp.printf(state, "- %s : %s\n\t%s\n", ch.character_id, ch.name, ch.description)
+			mcp.lua_printfln(state, "- %s : %s\n\t%s\n", ch.character_id, ch.name, ch.description)
 		}
 	}
 	return
@@ -225,7 +225,7 @@ tool_scenarios_in_pack :: proc(params: Scenarios_In_Pack, state: ^lua.State) -> 
 			} else {
 				charcount = fmt.aprintf("Character Count: %i-%i", min, max)
 			}
-			mcp.printf(state, "- %s : %s (%s)\n\t%s\n", sc.scenario_id, sc.name, charcount, sc.description)
+			mcp.lua_printf(state, "- %s : %s (%s)\n\t%s\n\n", sc.scenario_id, sc.name, charcount, sc.description)
 		}
 	}
 	return
@@ -241,7 +241,7 @@ tool_list_packs :: proc(params: Noprint_Only, state: ^lua.State) -> (results: []
 		}
 	} else {
 		for pack in tkc.packs {
-			mcp.printf(state, "- %s : %s\n\t%s\n", pack.pack_id, pack.name, pack.description)
+			mcp.lua_printf(state, "- %s : %s\n\t%s\n\n", pack.pack_id, pack.name, pack.description)
 		}
 	}
 	return
@@ -251,25 +251,25 @@ tool_describe_pack :: proc(params: Describe_Pack, state: ^lua.State) -> (results
 	tkc := get_tkcontent(state)
 	pack_indices := tkc.index.packs[params.pack]
 	if len(pack_indices) == 0 {
-		mcp.errorf(state, "No pack with id %s", params.pack)
+		mcp.lua_eprintfln(state, "No pack with id %s", params.pack)
 		return
 	}
 	if len(pack_indices) > 1 {
-		mcp.errorf(state, "Serious error: two packs with the same id. this should never happen.")
+		mcp.lua_eprintfln(state, "Serious error: two packs with the same id. this should never happen.")
 		return
 	}
 	pack := tkc.packs[pack_indices[0]]
-	mcp.printf(state, "- pack_id     : %s", pack.pack_id)
-	mcp.printf(state, "- name        : %s", pack.name)
-	mcp.printf(state, "- description : %s", pack.description)
-	mcp.print(state, "\n")
-	mcp.print(state, pack.full_info)
+	mcp.lua_printfln(state, "- pack_id     : %s", pack.pack_id)
+	mcp.lua_printfln(state, "- name        : %s", pack.name)
+	mcp.lua_printfln(state, "- description : %s", pack.description)
+	mcp.lua_print(state, "\n\n")
+	mcp.lua_println(state, pack.full_info)
 	if params.characters {
-		mcp.printf(state, "\n\n### Characters in %s", pack.pack_id)
+		mcp.lua_printfln(state, "\n\n### Characters in %s", pack.pack_id)
 		tool_chars_in_pack(Chars_In_Pack{pack = pack.pack_id, noprint = false}, state)
 	}
 	if params.scenarios {
-		mcp.printf(state, "\n\n### Scenarios in %s", pack.pack_id)
+		mcp.lua_printfln(state, "\n\n### Scenarios in %s", pack.pack_id)
 		tool_scenarios_in_pack(Scenarios_In_Pack{pack = pack.pack_id, noprint = false}, state)
 	}
 
@@ -278,13 +278,13 @@ tool_describe_pack :: proc(params: Describe_Pack, state: ^lua.State) -> (results
 
 tool_pack_search :: proc(params: Any_Search, state: ^lua.State) -> (results: []Pack_Search_Result) {
 	tkc := get_tkcontent(state)
-	if params.query == "" { mcp.error(state, "Missing query string"); return }
+	if params.query == "" { mcp.lua_eprintln(state, "Missing query string"); return }
 	count := math.clamp(params.count == 0 ? 4 : params.count, 1, 10)
 	res := search_packs(tkc, params.query, count)
 	if params.noprint {
 		results = slice.mapper(res, to_pack_search_result)
 	} else {
-		mcp.print(state, search_packs_txt(tkc, res))
+		mcp.lua_println(state, search_packs_txt(tkc, res))
 	}
 	return
 }
@@ -533,33 +533,6 @@ random_character :: proc(tkc: ^Tekelili_Content, in_pack: string = "") -> (char:
 
 	return
 }
-
-// @(private = "file")
-// random_characters :: proc(tkc: ^Tekelili_Content, min, max: int, in_pack: string) -> (chars: []Character, ok: bool) {
-// 	ct: int
-// 	if min == max { ct = min } else {
-// 		ct = min + rand.int_max(max - min)
-// 	}
-// 	chars = make([]Character, ct)
-// 	picked: int = 0
-// 	tries: int = 0
-// 	// probably more than enough that if we dont have ct chars in maxtries lookups we can fail
-// 	// should only happen when only a small number of chars is available or in the filtered pack
-// 	maxtries: int = 3 + ct * 2
-// 	outer: for {
-// 		if picked >= ct { break }
-// 		ch, rok := random_character(tkc, in_pack)
-// 		if !rok { ok = false; return }
-// 		// _, found := slice.linear_search(chars, ch)
-// 		// if found { continue outer }
-// 		for c in chars { if c.fqid == ch.fqid { continue outer } }
-// 		chars[picked] = ch
-// 		picked += 1
-// 		tries += 1
-// 		if tries > maxtries { ok = false; return }
-// 	}
-// 	return
-// }
 
 @(private = "file")
 get_scenario :: proc(tkc: ^Tekelili_Content, any_id: string) -> (scns: []Scenario, ok: bool) {
