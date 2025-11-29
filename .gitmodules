@@ -7,3 +7,6 @@
 [submodule "vendor/tfidf"]
 	path = vendor/tfidf
 	url = git@github.com:rubythulhu/odin-tfidf.git
+[submodule "vendor/odin-mustache"]
+	path = vendor/odin-mustache
+	url = git@github.com:benjamindblock/odin-mustache.git
