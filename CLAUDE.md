@@ -95,19 +95,19 @@ The Lua sandbox provides the following API functions:
 - **`start_scenario(opts)`** - Play a scenario with 1-6 characters
 
 ### Discovery & Search
-- **`character_search(query)`** - Find characters using tf-idf search
-- **`scenario_search(query)`** - Find scenarios using tf-idf search
-- **`pack_search(query)`** - Search packs using tf-idf search
-- **`list_packs()`** - List all available content packs
-- **`characters_in_pack(pack_id)`** - List all characters in a specific pack
-- **`scenarios_in_pack(pack_id)`** - List all scenarios in a specific pack
-- **`describe_pack(pack_id)`** - Show full information for a pack, optionally with all characters
+- **`character_search({query="...", count=3, noprint=false})`** - Find characters using tf-idf search
+- **`scenario_search({query="...", count=3, noprint=false})`** - Find scenarios using tf-idf search
+- **`pack_search({query="...", count=3, noprint=false})`** - Search packs using tf-idf search
+- **`list_packs({noprint=false})`** - List all available content packs
+- **`characters_in_pack({pack="pack-id", noprint=false})`** - List all characters in a specific pack
+- **`scenarios_in_pack({pack="pack-id", noprint=false})`** - List all scenarios in a specific pack
+- **`describe_pack({pack="pack-id", characters=true, scenarios=true})`** - Show full information for a pack, optionally with all characters
 
 ### Documentation & Help
 - **`api_help()`** - Print help documentation (same as the help tool)
-- **`api_docs(function_name)`** - Print API documentation for a specific function
-- **`api_list()`** - List all available APIs with pagination
-- **`api_search(query)`** - Search API functions and documentation
+- **`api_docs({name="function_name"})`** - Print API documentation for a specific function
+- **`api_list({page=1, per_page=25})`** - List all available APIs with pagination
+- **`api_search({query="...", count=4})`** - Search API functions and documentation
 
 ## Content Packs
 
@@ -120,16 +120,16 @@ Tekelili content is organized into packs, each with a theme:
 - **music-genres** - Music genre themed scenarios
 - And more!
 
-Use `list_packs()` to see all available packs and `describe_pack(pack_id)` for detailed information.
+Use `list_packs()` to see all available packs and `describe_pack({pack="pack-id"})` for detailed information.
 
 ## Example Workflow
 
 ```lua
 -- Find a character about cosmic horror
-character_search("eldritch cosmic")
+character_search({query="eldritch cosmic"})
 
 -- List all characters in the mythos pack
-characters_in_pack("mythos-llc")
+characters_in_pack({pack="mythos-llc"})
 
 -- Sign in as a specific character
 sign_in({ as = "yithian-scholar" })
