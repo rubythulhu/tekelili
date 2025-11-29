@@ -589,7 +589,7 @@ render_scenario :: proc(scenario: Scenario, the_cast: Scenario_Cast) -> (output:
 		fmt.sbprintfln(&out, "######## CHARACTER #%i:", i + 1)
 		fmt.sbprint(&out, ch.base_prompt)
 	}
-	fmt.sbprint(&out, "######## THE SCENARIO YOU WILL BE PLAYING: ")
+	fmt.sbprint(&out, "\n\n######## THE SCENARIO YOU WILL BE PLAYING: ")
 	fmt.sbprint(&out, rendered)
 
 	output = strings.clone(strings.to_string(out))
