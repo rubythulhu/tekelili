@@ -15,7 +15,7 @@ make_tekelili :: proc() -> (tk: Tekelili) {
 	tk.tk_content = new(Tekelili_Content)
 	tk.mcp_server = mcp.make_server(NAME, DESC, VERSION)
 	srv, tkc := &tk.mcp_server, tk.tk_content
-	load_builtin_content(tkc)
+	load_builtin_content(tkc, {"*"})
 	index_content(tkc)
 	content_tools(srv)
 	mcp.add_custom_data(srv, "tk_content", tk.tk_content)
